@@ -29,6 +29,19 @@ const actions = Math.round(v.nbActions * 1e6);
 const actifCourant = v.tresorerie + v.creances + v.stocks + v.autresActifsCourants;
 const vantNum = v.capitauxPropres - v.incorporels - v.goodwill - v.impotsDifferesActifs;
 const lot = 100 * v.cours, eurJpy = 176.8;
+// Mise à jour de l'objectif de sortie (2 décembre 2026) : pas de nouveau bilan depuis le 30/09/2026, seul le cours a changé.
+const MAJ = { date: "2 décembre 2026", cours: 2900, ancienObjectif: 3300, resultatPrevu: 1350, dividendePrevu: 50 };
+const zoneVente = r.vantParAction / 1.2;
+const bpsMars2025 = rf.a6_fondsPropres / rf.a6_actions, bpsMars2026 = rf.a7_fondsPropres / rf.a7_actions, bpsSept2026 = v.capitauxPropres / v.nbActions;
+const vantPrudente = (19908.7 - v.incorporels - v.goodwill - v.impotsDifferesActifs) / rf.a7_actions; // capitaux propres « de base » de mars 2026
+const hausseAnnuelle = (MAJ.resultatPrevu - MAJ.dividendePrevu * v.nbActions) / v.nbActions;
+const ecart = (x) => sig(x / MAJ.cours - 1, 0);
+const reperesSortie = [
+  ["Ancien objectif, non réactualisé depuis plus de 18 mois", MAJ.ancienObjectif, ""],
+  ["VANE (repère intermédiaire, pas une règle de vente)", r.vaneParAction, ""],
+  ["Début de la zone de vente : VANT ÷ 1,2 (potentiel restant sous 20 %)", zoneVente, "vg"],
+  ["Objectif de vente de la méthode : VANT", r.vantParAction, "ok"],
+];
 const badge = (verdict) => ({ ok: ["✓ Conforme", "ok"], vigilance: ["! À surveiller", "vg"], alerte: ["✕ Alerte", "ko"], incomplet: ["– Incomplet", ""], na: ["– Sans objet", ""] }[verdict]);
 
 // Échelle de valeur (SVG statique, couleurs par classes CSS).
@@ -102,8 +115,24 @@ const html = `<!doctype html>
   <div class="vue">
   <div>
     <h1>Showa Paxxs (3954, Bourse de Tokyo)</h1>
-    <p class="sous-titre">Analyse selon la méthode des Daubasses · 16 novembre 2026 · cours de clôture du 16 novembre : ${yen(v.cours)} (vérifié sur Kabutan ; veille : 3 020 ¥) · bilan au 30 septembre 2026</p>
+    <p class="sous-titre">Analyse selon la méthode des Daubasses · 16 novembre 2026 · cours de clôture du 16 novembre : ${yen(v.cours)} (vérifié sur Kabutan ; veille : 3 020 ¥) · bilan au 30 septembre 2026 · objectif de sortie actualisé le ${MAJ.date}</p>
   </div>
+
+  <section class="bloc" id="objectif-sortie">
+    <h2>Objectif de sortie actualisé (${MAJ.date})</h2>
+    <p>Aucun nouveau bilan depuis le 30 septembre 2026 (prochaine publication vers la mi-février 2027) : les valeurs de la méthode sont inchangées, seul le cours a bougé. Cours de clôture du ${MAJ.date} : <strong>${yen(MAJ.cours)}</strong> (Kabutan).</p>
+    <div class="tableau-cadre"><table class="table-simple">
+      <thead><tr><th scope="col">Repère</th><th scope="col" class="num">Par action</th><th scope="col" class="num">Hausse nécessaire</th></tr></thead>
+      <tbody>${reperesSortie.map(([n, x, c]) => `<tr><td>${esc(n)}</td><td class="num ${c}">${yen(x)}</td><td class="num">${ecart(x)}</td></tr>`).join("")}</tbody>
+    </table></div>
+    <ul>
+      <li><strong>Nouvel objectif :</strong> ${yen(r.vantParAction)} (la VANT), contre ${yen(MAJ.ancienObjectif)} auparavant. En pratique, la méthode fait vendre dès que le cours dépasse environ ${yen(zoneVente)}, car il reste alors moins de 20 % de potentiel.</li>
+      <li><strong>Pourquoi un tel écart :</strong> la VANT suit les fonds propres par action, passés de ${yen(bpsMars2025)} (mars 2025, il y a environ 18 mois) à ${yen(bpsMars2026)} (mars 2026) puis ${yen(bpsSept2026)} (septembre 2026). L'ancien objectif était déjà nettement sous la VANT de l'époque (environ 5 300 ¥).</li>
+      <li><strong>Variante prudente :</strong> sans les plus-values latentes sur titres (notamment les actions <a href="4234-sun-a-kaken.html">Sun A. Kaken</a>, dont le cours a doublé en un an), la VANT serait d'environ ${yen(Math.round(vantPrudente / 100) * 100)} (base mars 2026). Si ces titres reculent, l'objectif recule aussi.</li>
+      <li><strong>Un objectif qui monte :</strong> avec le résultat prévu (${nb(MAJ.resultatPrevu)} M¥) moins le dividende (${MAJ.dividendePrevu} ¥), les fonds propres gagnent environ ${yen(Math.round(hausseAnnuelle / 10) * 10)} par action et par an, hors variation des plus-values latentes. L'objectif se recalcule à chaque publication semestrielle.</li>
+      <li><strong>Au cours du ${MAJ.date} :</strong> le titre reste dans la zone d'achat Net-Estate (${pct(MAJ.cours / r.vaneParAction)} de la VANE, prix maximal ${yen(r.prixMaxNetEstate)}). La règle de vente n'est donc pas près de se déclencher.</li>
+    </ul>
+  </section>
 
   <div class="bloc verdict v-achat">
     <p class="verdict-titre">Verdict de la méthode</p>
@@ -229,7 +258,7 @@ const html = `<!doctype html>
       <li>N'acheter qu'à ${yen(r.prixMaxNetEstate)} ou moins, avec un ordre à cours limité, sur un compte-titres : le titre n'est pas éligible au PEA.</li>
       <li>Taille de ligne : 5 % du portefeuille au plus, par lots de 100 actions (environ ${nb(lot / eurJpy)} € le lot). Un lot dépasse déjà 5 % d'un portefeuille de moins d'environ ${nb(Math.ceil(lot / eurJpy / 0.05 / 1000) * 1000)} €.</li>
       <li>Liquidité : avec quelques centaines d'actions échangées par séance, une ligne de plusieurs lots se construit sur plusieurs jours, voire plusieurs semaines, toujours avec un ordre limité à ${yen(r.prixMaxNetEstate)} au plus. Ne jamais acheter « au marché » : un seul ordre pourrait faire monter le cours au-delà du prix maximal. La même prudence vaut à la revente.</li>
-      <li>Objectif de vente : la VANT, soit ${yen(r.vantParAction)}. Vendre aussi si le potentiel restant passe sous 20 %, ou si la solvabilité passe sous 40 %.</li>
+      <li>Objectif de vente : la VANT, soit ${yen(r.vantParAction)}. Vendre aussi si le potentiel restant passe sous 20 % (cours au-dessus d'environ ${yen(zoneVente)} à VANT inchangée), ou si la solvabilité passe sous 40 %. Voir <a href="#objectif-sortie">l'objectif de sortie actualisé</a>.</li>
       <li>Revoir l'analyse à chaque publication semestrielle (mai et novembre) : VANE, durée de stockage, litige Nesco.</li>
       <li>Dans l'application : onglet Analyse, puis « Analyses publiées » et « Showa Paxxs ». Les outils VANN / VANE et RAPP se remplissent, et vous pouvez enregistrer la fiche dans votre coffre.</li>
     </ul>
@@ -242,7 +271,8 @@ const html = `<!doctype html>
       <li><a href="https://finance.biggo.jp/news/jpx_tdnet_140120260807515360">Rapport du 1er trimestre 2026-2027 (10/08/2026)</a> et <a href="https://finance.biggo.jp/news/jpx_tdnet_140120260512524770">rapport annuel de l'exercice clos en mars 2026 (13/05/2026)</a></li>
       <li><a href="https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20260518/20260515538489.pdf">Rectificatif du 18/05/2026</a> : une phrase de commentaire sur Nesco, aucun chiffre modifié.</li>
       <li>IR Bank : <a href="https://irbank.net/E00686/pl">compte de résultat</a>, <a href="https://irbank.net/E00686/bs">bilan</a>, <a href="https://irbank.net/E00686/results">synthèse sur dix ans</a>, <a href="https://irbank.net/E00686/holder">grands actionnaires</a></li>
-      <li>Kabutan : <a href="https://kabutan.jp/stock/kabuka?code=3954&amp;ashi=day">cours quotidiens</a> et <a href="https://kabutan.jp/stock/kabuka?code=3954&amp;ashi=mon">mensuels</a> (cours de fin mars)</li>
+      <li>Annonce du dividende intermédiaire du 20/11/2026 (25 ¥ par action, prévision annuelle de 50 ¥), relayée par Kabutan</li>
+      <li>Kabutan : <a href="https://kabutan.jp/stock/kabuka?code=3954&amp;ashi=day">cours quotidiens</a> et <a href="https://kabutan.jp/stock/kabuka?code=3954&amp;ashi=mon">mensuels</a> (cours de fin mars et cours du ${MAJ.date})</li>
       <li><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/eresul/eresul20261105.htm">Ministère des Finances japonais, adjudication des obligations à 10 ans du 05/11/2026</a> (rendement moyen 2,768 %)</li>
       <li><a href="https://www.mitrade.com/insights/news/live-news/article-1-2237028-20261106">Cours EUR/JPY d'environ 176,8 (06/11/2026)</a></li>
     </ul>

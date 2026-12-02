@@ -155,7 +155,7 @@
       code: "4234", place: "XTKS", devise: "JPY",
       date: "2026-11-17",
       page: "analyses/4234-sun-a-kaken.html",
-      resume: "Net-Estate : cours de 1 170 ¥ = 60,6 % de la VANE (seuil 70 %), objectif VANT 2 419 ¥.",
+      resume: "Net-Estate : cours de 1 170 ¥ = 60,6 % de la VANE (seuil 70 %), objectif VANT 2 419 ¥ (actualisé le 2 décembre 2026 : vente à partir d'environ 2 016 ¥).",
       fiches: {
         // Bilan consolidé au 30 septembre 2026 (rapport semestriel du 13 novembre 2026), millions de yens.
         // Immeubles : terrains (2 462,7) + bâtiments et constructions bruts au 31 mars 2026 (12 954,4).
@@ -175,7 +175,7 @@
       code: "3954", place: "XTKS", devise: "JPY",
       date: "2026-11-16",
       page: "analyses/3954-showa-paxxs.html",
-      resume: "Net-Estate à la limite : cours de 2 992 ¥ = 69,7 % de la VANE (seuil 70 %), objectif VANT 6 440 ¥.",
+      resume: "Net-Estate à la limite : cours de 2 992 ¥ = 69,7 % de la VANE (seuil 70 %), objectif VANT 6 440 ¥ (actualisé le 2 décembre 2026 : vente à partir d'environ 5 367 ¥).",
       fiches: {
         // Bilan consolidé au 30 septembre 2026 (rapport semestriel du 10 novembre 2026), millions de yens.
         vann: {

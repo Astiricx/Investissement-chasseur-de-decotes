@@ -56,8 +56,8 @@ Ouvrir `index.html` dans un navigateur. Pour lancer les tests seuls : `node js/t
 - [Daewon Sanup (005710, Séoul)](analyses/005710-daewon-sanup.html), 18 novembre 2026 : Net-Net (49,5 % de la VANN), trésorerie supérieure à deux fois la capitalisation.
 - [SYTS (002170, Séoul)](analyses/002170-syts.html), 18 novembre 2026 : Net-Net (41,1 % de la VANN), trésorerie nette supérieure à la capitalisation.
 - [Dongil Industries (004890, Séoul)](analyses/004890-dongil-industries.html), 18 novembre 2026 : Net-Net très profond (27,5 % de la VANN), deux alertes RAPP.
-- [Sun A. Kaken (4234, Tokyo)](analyses/4234-sun-a-kaken.html), 17 novembre 2026 : Net-Estate (60,6 % de la VANE), pas un Net-Net ; marge dépendante des bâtiments.
-- [Showa Paxxs (3954, Tokyo)](analyses/3954-showa-paxxs.html), 16 novembre 2026 : Net-Estate à la limite (69,7 % de la VANE), pas un Net-Net.
+- [Sun A. Kaken (4234, Tokyo)](analyses/4234-sun-a-kaken.html), 17 novembre 2026 : Net-Estate (60,6 % de la VANE), pas un Net-Net ; marge dépendante des bâtiments. Objectif de sortie actualisé le 2 décembre 2026 : VANT 2 419 ¥, zone de vente dès environ 2 016 ¥.
+- [Showa Paxxs (3954, Tokyo)](analyses/3954-showa-paxxs.html), 16 novembre 2026 : Net-Estate à la limite (69,7 % de la VANE), pas un Net-Net. Objectif de sortie actualisé le 2 décembre 2026 : VANT 6 440 ¥, zone de vente dès environ 5 367 ¥.
 
 ## État
 
