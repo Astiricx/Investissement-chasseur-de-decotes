@@ -341,6 +341,11 @@
   verifier("SYTS : RAPP 3 conformes, création de valeur 9,1 %/an", JSON.stringify([sy.r.synthese.ok, arrondi(sy.r.ratios[3].rendement, 3)]), JSON.stringify([3, 0.091]));
   verifier("Dongil Industries : VANN 122 424 ₩ (stocks décotés de 20 %), Net-Net à 27,5 %", JSON.stringify([Math.round(dg.v.vannParAction), arrondi(dg.v.coursSurVann, 3), dg.v.verdict.code]), JSON.stringify([122424, 0.275, "net-net"]));
   verifier("Dongil Industries : RAPP 1 conforme, 2 alertes, décote des stocks suggérée", JSON.stringify([dg.r.synthese.ok, dg.r.synthese.alerte, dg.r.ratios[2].decoteSuggeree]), JSON.stringify([1, 2, true]));
+  const ck = coree("004700-chokwang-leather");
+  verifier("Chokwang Leather : VANN 743 ₩, VANE 25 312 ₩, VANT 163 033 ₩, ni Net-Net ni Net-Estate", JSON.stringify([Math.round(ck.v.vannParAction), Math.round(ck.v.vaneParAction), Math.round(ck.v.vantParAction), ck.v.verdict.code]), JSON.stringify([743, 25312, 163033, "attendre"]));
+  verifier("Chokwang Leather : solvabilité 94,9 %, potentiel +157 %, RAPP 3 conformes et 1 alerte (frais)", JSON.stringify([arrondi(ck.v.solvabilite, 3), arrondi(ck.v.potentiel, 2), ck.r.synthese.ok, ck.r.synthese.alerte, ck.r.ratios[1].verdict]), JSON.stringify([0.949, 1.57, 3, 1, "alerte"]));
+  const ckH = D.analyser({ ...Publiees.find((x) => x.id === "004700-chokwang-leather").fiches.vann, autresActifsCourants: 726.0 + 0.7 * 478712.3 });
+  verifier("Chokwang Leather : titres cotés décotés de 30 %, VANN élargie 95 059 ₩, Net-Net à 66,8 %", JSON.stringify([Math.round(ckH.vannParAction), arrondi(ckH.coursSurVann, 3), ckH.verdict.code]), JSON.stringify([95059, 0.668, "net-net"]));
 
   // 9. Coffre chiffré (itérations réduites pour que le test reste instantané).
   async function testsCoffre() {

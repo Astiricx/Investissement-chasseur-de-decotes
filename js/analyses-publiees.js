@@ -96,8 +96,38 @@
     dividendes: [1500, 750, 1800, 4000, 3000, 1000, 1250, 1000],
     cours: [58800, 53200, 78200, 158500, 194500, 45550, 39800, 38000],
   };
+  // Chokwang Leather : comptes individuels (pas de comptes consolidés). 2018 : 3 590 548 actions en circulation
+  // (37 625 actions rachetées en 2019) ; dividendes de 300 ₩ pour 2020 et 2021 seulement.
+  const CHOKWANG = {
+    annees: ANNEES_KR, actions: [3.590548, 3.552923, 3.552923, 3.552923, 3.552923, 3.552923, 3.552923, 3.552923],
+    ca: [127668.7, 108240.4, 97316.4, 104248.5, 122005.8, 126567.0, 90248.4, 97880.1],
+    frais: [7641.7, 10012.6, 10847.3, 11552.1, 9273.8, 12526.8, 9112.1, 11788.7],
+    cout: [105049.3, 82380.5, 71352.1, 81748.0, 112224.5, 107696.0, 73910.3, 77301.5],
+    stocks: [38617.1, 33353.6, 21532.8, 53941.6, 34736.2, 39728.1, 24248.4, 23884.0],
+    fondsPropres: [237292.4, 275012.0, 314876.7, 376981.6, 378040.3, 434710.2, 543391.3, 577863.1],
+    dividendes: [0, 0, 300, 300, 0, 0, 0, 0],
+    cours: [36900, 37950, 57500, 50800, 48650, 50300, 52800, 69500],
+  };
 
   const PUBLIEES = Object.freeze([
+    {
+      id: "004700-chokwang-leather", societe: "Chokwang Leather", code: "004700", place: "KOSPI", devise: "KRW", date: "2026-12-02",
+      page: "analyses/004700-chokwang-leather.html",
+      resume: "Ni Net-Net ni Net-Estate au sens strict (la valeur est dans un portefeuille d'actions cotées : Berkshire Hathaway, Apple) ; cours de 63 500 ₩ = 39 % de la VANT, objectif VANT 163 033 ₩, vente à partir d'environ 135 861 ₩.",
+      fiches: {
+        // Bilan individuel au 30 septembre 2026 (rapport trimestriel DART du 16/11/2026), millions de wons.
+        // Immeubles : terrains (12 326,5), bâtiments (10 759,1) et constructions (6 471,6) bruts + immeubles de placement nets (79 558,0).
+        // Hors actif courant : 479 552,3 de titres évalués à la juste valeur (dont 478 712,3 cotés).
+        vann: {
+          nom: "Chokwang Leather (004700)", devise: "KRW", cours: 63500, nbActions: 3.552923, chiffreAffaires: 97880.1,
+          tresorerie: 51520.3, creances: 11696.9, stocks: 21330.8, autresActifsCourants: 726.0,
+          immeublesPrixAchat: 109115.2, incorporels: 1.2, goodwill: 0, impotsDifferesActifs: 0,
+          totalBilan: 661879.7, capitauxPropres: 579244.8, minoritaires: 0, provisions: 0, dettesTotales: 82634.9,
+          decoteStocks: 0, decoteCreances: 0,
+        },
+        rapp: ficheRapp("Chokwang Leather (004700)", "KRW", TSR_KR, CHOKWANG),
+      },
+    },
     {
       id: "005710-daewon-sanup", societe: "Daewon Sanup", code: "005710", place: "KOSDAQ", devise: "KRW", date: "2026-11-18",
       page: "analyses/005710-daewon-sanup.html",

@@ -108,7 +108,7 @@ function genererPage(racine, c) {
     <h1>${esc(c.titre)}</h1>
     <p class="sous-titre">${T(c.sousTitre)}</p>
   </div>
-
+${c.sectionTete ? "\n  " + T(c.sectionTete) + "\n" : ""}
   <div class="bloc verdict ${c.classeVerdict || "v-achat"}">
     <p class="verdict-titre">Verdict de la méthode</p>
     <p class="verdict-texte">${T(c.verdictTexte)}</p>
