@@ -3,8 +3,8 @@
    configuration de textes propre à chaque société. Aucun chiffre calculé n'est recopié à la main. */
 const fs = require("fs"), path = require("path");
 
-const nb = (x, d = 0) => new Intl.NumberFormat("fr-FR", { minimumFractionDigits: d, maximumFractionDigits: d }).format(x);
-const pct = (x, d = 1) => nb(x * 100, d) + " %";
+const nb = (x, d = 0) => (Number.isFinite(x) ? new Intl.NumberFormat("fr-FR", { minimumFractionDigits: d, maximumFractionDigits: d }).format(x) : "–");
+const pct = (x, d = 1) => (Number.isFinite(x) ? nb(x * 100, d) + " %" : "–");
 const sig = (x, d = 1) => (x > 0 ? "+" : x < 0 ? "−" : "") + nb(Math.abs(x) * 100, d) + " %";
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const BADGE = { ok: ["✓ Conforme", "ok"], vigilance: ["! À surveiller", "vg"], alerte: ["✕ Alerte", "ko"], incomplet: ["– Incomplet", ""], na: ["– Sans objet", ""] };
@@ -30,8 +30,10 @@ function placer(reperes, X, W) {
 function echelle(r, v, unite, netNet, etroit) {
   const W = etroit ? 320 : 660, haut = Math.max(r.vantParAction, r.vaneParAction || 0, v.cours) * 1.06;
   const pas = [1, 2, 2.5, 5, 10].map((m) => m * 10 ** Math.floor(Math.log10(haut / (etroit ? 3 : 6)))).find((p) => haut / p <= (etroit ? 4 : 7));
-  const max = Math.ceil(haut / pas) * pas, X = (x) => 24 + ((W - 48) * x) / max;
   const pm = netNet ? r.prixMaxNetNet : r.prixMaxNetEstate;
+  // L'échelle descend sous zéro quand la VANN ou la VANE sont négatives (bilan endetté).
+  const bas = Math.min(0, r.vannParAction, r.vaneParAction ?? 0, pm ?? 0);
+  const min = bas < 0 ? Math.floor(bas / pas) * pas : 0, max = Math.ceil(haut / pas) * pas, X = (x) => 24 + ((W - 48) * (x - min)) / (max - min);
   const reperes = placer([
     { nom: "Cours", val: v.cours, rang: "haut", cours: true },
     { nom: etroit ? "Prix max (70 %)" : `Prix max (70 % ${netNet ? "VANN" : "VANE"})`, val: pm, rang: "bas" },
@@ -40,9 +42,9 @@ function echelle(r, v, unite, netNet, etroit) {
     { nom: etroit ? "VANT" : "VANT (objectif)", val: r.vantParAction, rang: "haut" },
   ].map((p) => ({ ...p, texte: nb(p.val) + " " + unite })).sort((a, b) => a.val - b.val), X, W);
   const o = [`<svg class="echelle ${etroit ? "echelle-etroite" : "echelle-large"}" viewBox="0 0 ${W} 148" role="img" aria-label="Cours de ${nb(v.cours)} ${unite} comparé à la VANN (${nb(r.vannParAction)} ${unite}), au prix maximal d'achat (${nb(pm)} ${unite}), à la VANE (${nb(r.vaneParAction)} ${unite}) et à la VANT (${nb(r.vantParAction)} ${unite})">`];
-  o.push(`<rect class="zone-achat" x="${X(0)}" y="58" width="${(X(pm) - X(0)).toFixed(1)}" height="16" rx="3"/>`);
-  o.push(`<line class="axe" x1="${X(0)}" x2="${X(max)}" y1="66" y2="66"/>`);
-  for (let t = 0; t <= max + 1e-9; t += pas) o.push(`<text class="graduation" x="${X(t).toFixed(1)}" y="144" text-anchor="middle">${nb(t)}</text>`);
+  if (pm > 0) o.push(`<rect class="zone-achat" x="${X(0)}" y="58" width="${(X(pm) - X(0)).toFixed(1)}" height="16" rx="3"/>`);
+  o.push(`<line class="axe" x1="${X(min)}" x2="${X(max)}" y1="66" y2="66"/>`);
+  for (let t = min; t <= max + 1e-9; t += pas) o.push(`<text class="graduation" x="${X(t).toFixed(1)}" y="144" text-anchor="middle">${nb(t)}</text>`);
   for (const p of reperes) {
     const h = p.rangFinal === "haut", x = p.x.toFixed(1), dx = p.ancre === "end" ? -4 : p.ancre === "start" ? 4 : 0;
     o.push(`<line class="repere${p.cours ? " cours" : ""}" x1="${x}" x2="${x}" y1="${h ? 40 : 66}" y2="${h ? 66 : 92}"/>`);
@@ -125,7 +127,7 @@ ${c.sectionTete ? "\n  " + T(c.sectionTete) + "\n" : ""}
   <section class="bloc">
     <h2>Le cours face aux valeurs de la méthode</h2>
     ${echelle(r, v, u, netNet, false)}${echelle(r, v, u, netNet, true)}
-    <p class="note">Zone verte : prix auxquels la méthode autorise l'achat (70 % de la ${netNet ? "VANN" : "VANE"} ou moins). Valeurs par action, en ${c.uniteLongue}.</p>
+    <p class="note">${c.noteEchelle ? T(c.noteEchelle) : `Zone verte : prix auxquels la méthode autorise l'achat (70 % de la ${netNet ? "VANN" : "VANE"} ou moins). Valeurs par action, en ${c.uniteLongue}.`}</p>
   </section>
 
   <section class="bloc">
@@ -189,12 +191,12 @@ ${c.sectionTete ? "\n  " + T(c.sectionTete) + "\n" : ""}
       <thead><tr><th scope="col">Exercice</th>${annees.map((a) => `<th scope="col" class="num">${a.annee}</th>`).join("")}</tr></thead>
       <tbody>
         <tr><td>Actions (millions)</td>${annees.map((a) => `<td class="num">${nb(a.actions, 3)}</td>`).join("")}</tr>
-        <tr><td>Chiffre d'affaires (Md${u})</td>${annees.map((a) => `<td class="num">${nb(a.chiffreAffaires / 1000, 1)}</td>`).join("")}</tr>
+        <tr><td>Chiffre d'affaires (Md${u})</td>${annees.map((a) => `<td class="num">${nb(a.chiffreAffaires == null ? NaN : a.chiffreAffaires / 1000, 1)}</td>`).join("")}</tr>
         <tr><td>Frais généraux ÷ CA</td>${annees.map((a) => `<td class="num">${pct(a.fraisGeneraux / a.chiffreAffaires)}</td>`).join("")}</tr>
         <tr><td>Durée de stockage (jours)</td>${annees.map((a) => `<td class="num">${nb((a.stocks / a.coutVentes) * 365)}</td>`).join("")}</tr>
-        <tr><td>Fonds propres par action</td>${annees.map((a) => `<td class="num">${nb(a.fondsPropres / a.actions)}</td>`).join("")}</tr>
-        <tr><td>Dividende par action</td>${annees.map((a) => `<td class="num">${nb(a.dividende)}</td>`).join("")}</tr>
-        <tr><td>Cours fin décembre</td>${annees.map((a) => `<td class="num">${nb(a.cours)}</td>`).join("")}</tr>
+        <tr><td>Fonds propres par action</td>${annees.map((a) => `<td class="num">${nb(a.fondsPropres / a.actions, c.decimalesParAction || 0)}</td>`).join("")}</tr>
+        <tr><td>Dividende par action</td>${annees.map((a) => `<td class="num">${nb(a.dividende, c.decimalesParAction || 0)}</td>`).join("")}</tr>
+        <tr><td>Cours fin décembre</td>${annees.map((a) => `<td class="num">${nb(a.cours, c.decimalesParAction || 0)}</td>`).join("")}</tr>
       </tbody>
     </table></div>
     <div class="tableau-cadre"><table class="table-simple">
@@ -211,9 +213,9 @@ ${c.sectionTete ? "\n  " + T(c.sectionTete) + "\n" : ""}
   </section>
 
   <section class="bloc">
-    <h2>7. Un plan mécanique, si vous décidez d'acheter</h2>
+    <h2>7. ${c.titrePlan ? esc(c.titrePlan) : "Un plan mécanique, si vous décidez d'acheter"}</h2>
     <ul>
-      <li>N'acheter qu'à ${m(netNet ? r.prixMaxNetNet : r.prixMaxNetEstate)} ou moins (70 % de la ${netNet ? "VANN" : "VANE"}), avec un ordre à cours limité, sur un compte-titres donnant accès à la Bourse de Séoul : le titre n'est pas éligible au PEA. En Corée, on peut acheter une seule action à la fois (environ ${nb(lot, 2)} € au cours actuel, 1 € ≈ ${nb(c.eur, 1)} ${u}).</li>
+      <li>${c.ligneAchat ? T(c.ligneAchat) : `N'acheter qu'à ${m(netNet ? r.prixMaxNetNet : r.prixMaxNetEstate)} ou moins (70 % de la ${netNet ? "VANN" : "VANE"}), avec un ordre à cours limité, sur un compte-titres donnant accès à la Bourse de Séoul : le titre n'est pas éligible au PEA. En Corée, on peut acheter une seule action à la fois (environ ${nb(lot, 2)} € au cours actuel, 1 € ≈ ${nb(c.eur, 1)} ${u}).`}</li>
       <li>Taille de ligne : 5 % du portefeuille au plus. ${T(c.liquidite)}</li>
       <li>Objectif de vente : la VANT, soit ${m(r.vantParAction)}. Vendre aussi si le potentiel restant passe sous 20 % (cours au-dessus d'environ ${m(r.vantParAction / 1.2)} à VANT inchangée), ou si la solvabilité passe sous 40 %.</li>${T(c.planPlus || []).map((x) => `\n      <li>${x}</li>`).join("")}
       <li>Dans l'application : onglet Analyse, puis « Analyses publiées » et « ${esc(P.societe)} ». Les outils VANN / VANE et RAPP se remplissent en ${c.uniteLongue}, et vous pouvez enregistrer la fiche dans votre coffre.</li>

@@ -57,6 +57,7 @@ Ouvrir `index.html` dans un navigateur. Pour lancer les tests seuls : `node js/t
 - [SYTS (002170, Séoul)](analyses/002170-syts.html), 18 novembre 2026 : Net-Net (41,1 % de la VANN), trésorerie nette supérieure à la capitalisation.
 - [Dongil Industries (004890, Séoul)](analyses/004890-dongil-industries.html), 18 novembre 2026 : Net-Net très profond (27,5 % de la VANN), deux alertes RAPP.
 - [Chokwang Leather (004700, Séoul)](analyses/004700-chokwang-leather.html), 2 décembre 2026 : ni Net-Net ni Net-Estate au sens strict ; la valeur est dans un portefeuille d'actions cotées (Berkshire Hathaway, Apple). Objectif VANT 163 033 ₩, zone de vente dès environ 135 861 ₩.
+- [Ferronordic (FNM, Stockholm)](analyses/fnm-ferronordic.html), 3 décembre 2026 : hors méthode (VANN et VANE négatives, solvabilité 32,8 %). Le cours (124 SEK) dépasse la VANT (78 SEK) : la règle de vente est déclenchée.
 - [Sun A. Kaken (4234, Tokyo)](analyses/4234-sun-a-kaken.html), 17 novembre 2026 : Net-Estate (60,6 % de la VANE), pas un Net-Net ; marge dépendante des bâtiments. Objectif de sortie actualisé le 2 décembre 2026 : VANT 2 419 ¥, zone de vente dès environ 2 016 ¥.
 - [Showa Paxxs (3954, Tokyo)](analyses/3954-showa-paxxs.html), 16 novembre 2026 : Net-Estate à la limite (69,7 % de la VANE), pas un Net-Net. Objectif de sortie actualisé le 2 décembre 2026 : VANT 6 440 ¥, zone de vente dès environ 5 367 ¥.
 
@@ -67,7 +68,7 @@ Ouvrir `index.html` dans un navigateur. Pour lancer les tests seuls : `node js/t
 - Itération 3 : actualisation des cours (Yahoo Finance, conversion en euros, rapport détaillé), journal des opérations avec mise à jour proposée de la ligne et du cash, place de cotation.
 - Itération 4 : classes d'actifs (actions décotées, ETF, or et matières premières), répartition, jauge du cash 5-15 %, courbe d'évolution (un point par jour), plus-value latente, simulateur d'intérêts composés ; analyses RAPP, holding et mine avec fiches enregistrées dans le coffre.
 - Itération 5 : carnet de bord (thèse obligatoire avant tout achat, raison de vente, notes de suivi, rotation sur 12 mois), radar de l'« action idéale » (critères Buffett, exemple Apple 10-K 2025), suivi des gérants, assurance anti-krach, momentum 12-1 activable seulement après acceptation explicite.
-- Analyses publiées : Showa Paxxs, Sun A. Kaken (Japon) ; Daewon Sanup, SYTS, Dongil Industries, Chokwang Leather (Corée, montants en wons) et devise des comptes dans les outils VANN / VANE et RAPP.
+- Analyses publiées : Showa Paxxs, Sun A. Kaken (Japon) ; Daewon Sanup, SYTS, Dongil Industries, Chokwang Leather (Corée, montants en wons) ; Ferronordic (Suède, montants en couronnes) et devise des comptes dans les outils VANN / VANE et RAPP.
 - À venir : installation sur téléphone (application web hors connexion).
 
 ## Sources des chiffres cités dans l'interface

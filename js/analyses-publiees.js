@@ -96,6 +96,24 @@
     dividendes: [1500, 750, 1800, 4000, 3000, 1000, 1250, 1000],
     cours: [58800, 53200, 78200, 158500, 194500, 45550, 39800, 38000],
   };
+  // Ferronordic : exercices clos fin décembre, millions de couronnes (dividende et cours en couronnes). 14 532 434 actions
+  // depuis 2018. Fonds propres 2018-2020 = fonds propres par action publiés × actions. Activité vendue en Russie fin 2022,
+  // achat des activités américaines fin 2023 : chiffre d'affaires, frais, coût des ventes et stocks retenus pour 2024
+  // (retraité en 2025) et 2025 seulement, seuls exercices de périmètre comparable. Dividendes par exercice
+  // (celui de 2021 a été retiré après l'invasion de l'Ukraine).
+  const FERRONORDIC = {
+    annees: ["2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"],
+    actions: [14.532434, 14.532434, 14.532434, 14.532434, 14.532434, 14.532434, 14.532434, 14.532434],
+    ca: [null, null, null, null, null, null, 4880, 4566],
+    frais: [null, null, null, null, null, null, 753, 723],
+    cout: [null, null, null, null, null, null, 4102, 3774],
+    stocks: [null, null, null, null, null, null, 1253, 878],
+    fondsPropres: [655.4, 890.8, 806.5, 1101, 1873, 1622, 1499, 1306],
+    dividendes: [3.8, 4.3, 7.5, 0, 7.5, 0, 0, 0],
+    cours: [127, 163, 157, 337, 76.7, 71, 59, 43.4],
+  };
+  const TSR_SE = 0.0304; // obligation d'État suédoise à 10 ans, 2 décembre 2026 (Trading Economics)
+
   // Chokwang Leather : comptes individuels (pas de comptes consolidés). 2018 : 3 590 548 actions en circulation
   // (37 625 actions rachetées en 2019) ; dividendes de 300 ₩ pour 2020 et 2021 seulement.
   const CHOKWANG = {
@@ -110,6 +128,23 @@
   };
 
   const PUBLIEES = Object.freeze([
+    {
+      id: "fnm-ferronordic", societe: "Ferronordic", code: "FNM", place: "Nasdaq Stockholm", devise: "SEK", date: "2026-12-03",
+      page: "analyses/fnm-ferronordic.html",
+      resume: "Hors méthode : VANN négative (−90 SEK), solvabilité de 32,8 % sous le minimum de 40 %, cours de 124 SEK au-dessus de la VANT (78 SEK). Pour un détenteur, la règle de vente est déjà déclenchée.",
+      fiches: {
+        // Bilan consolidé au 30 septembre 2026 (rapport du 11/11/2026), millions de couronnes. Immeubles : valeur nette
+        // de l'immobilier (426), le coût d'origine n'étant pas publié. Incorporels : 232 (écarts d'acquisition compris).
+        vann: {
+          nom: "Ferronordic (FNM)", devise: "SEK", cours: 124, nbActions: 14.532434, chiffreAffaires: 4566,
+          tresorerie: 110, creances: 565, stocks: 1187, autresActifsCourants: 8,
+          immeublesPrixAchat: 426, incorporels: 232, goodwill: 0, impotsDifferesActifs: 139,
+          totalBilan: 4690, capitauxPropres: 1504, minoritaires: 0, provisions: 0, dettesTotales: 3186,
+          decoteStocks: 0, decoteCreances: 0,
+        },
+        rapp: ficheRapp("Ferronordic (FNM)", "SEK", TSR_SE, FERRONORDIC),
+      },
+    },
     {
       id: "004700-chokwang-leather", societe: "Chokwang Leather", code: "004700", place: "KOSPI", devise: "KRW", date: "2026-12-02",
       page: "analyses/004700-chokwang-leather.html",
