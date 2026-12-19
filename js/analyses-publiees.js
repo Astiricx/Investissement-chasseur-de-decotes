@@ -96,6 +96,22 @@
     dividendes: [1500, 750, 1800, 4000, 3000, 1000, 1250, 1000],
     cours: [58800, 53200, 78200, 158500, 194500, 45550, 39800, 38000],
   };
+  // Michelmersh Brick : exercices clos fin décembre, millions de livres (dividende et cours en livres). Actions : moyenne
+  // pondérée publiée pour le bénéfice par action (hors autocontrôle et fiducie des salariés). Frais : frais administratifs,
+  // hors amortissement des incorporels acquis. Dividendes par exercice (le solde 2019 a été annulé pendant le Covid).
+  const MICHELMERSH = {
+    annees: ["2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"],
+    actions: [86.312463, 91.463549, 93.680537, 94.305964, 94.467688, 92.535734, 92.601027, 90.659952],
+    ca: [46.324, 53.523, 52.044, 59.524, 68.375, 77.338, 70.107, 68.895],
+    frais: [8.994, 11.754, 12.840, 13.398, 14.225, 16.421, 15.618, 17.822],
+    cout: [28.305, 31.618, 30.525, 35.369, 41.463, 47.279, 44.981, 45.144],
+    stocks: [8.309, 9.761, 10.046, 10.060, 9.684, 16.462, 19.212, 20.170],
+    fondsPropres: [63.794, 76.103, 79.651, 85.124, 88.969, 92.844, 95.931, 93.037],
+    dividendes: [0.032, 0.0115, 0.025, 0.0365, 0.0425, 0.045, 0.046, 0.046],
+    cours: [0.76, 1.20, 1.35, 1.28, 0.96, 0.94, 0.995, 0.85],
+  };
+  const TSR_UK = 0.0501; // obligation d'État britannique à 10 ans, 18 décembre 2026 (Trading Economics)
+
   // Ferronordic : exercices clos fin décembre, millions de couronnes (dividende et cours en couronnes). 14 532 434 actions
   // depuis 2018. Fonds propres 2018-2020 = fonds propres par action publiés × actions. Activité vendue en Russie fin 2022,
   // achat des activités américaines fin 2023 : chiffre d'affaires, frais, coût des ventes et stocks retenus pour 2024
@@ -128,6 +144,25 @@
   };
 
   const PUBLIEES = Object.freeze([
+    {
+      id: "mbh-michelmersh-brick", societe: "Michelmersh Brick", code: "MBH", place: "AIM Londres", devise: "GBP", date: "2026-12-19",
+      page: "analyses/mbh-michelmersh-brick.html",
+      resume: "Hors méthode : VANN négative, cours de 0,62 £ à 2,9 fois la VANE. Objectif VANT 0,76 £ ; le cours touche presque le début de la zone de vente (0,63 £), et la VANT tombe à 0,57 £ sans la réévaluation des terrains. RAPP : 3 alertes sur 4.",
+      fiches: {
+        // Bilan consolidé au 30 juin 2026 (résultats semestriels du 01/09/2026), millions de livres. Stocks décotés de 20 %
+        // (durée de stockage de 163 jours en 2025, très au-dessus de la moyenne). Immeubles : terrains et bâtiments au bilan
+        // fin 2025 (48,760, valeur réévaluée par les administrateurs) diminués de la réserve de réévaluation (16,919) ;
+        // le coût d'origine n'est pas publié. Incorporels 20,548, dont écart d'acquisition 10,176.
+        vann: {
+          nom: "Michelmersh Brick (MBH)", devise: "GBP", cours: 0.62, nbActions: 91.760886, chiffreAffaires: 68.895,
+          tresorerie: 1.037, creances: 15.544, stocks: 20.621, autresActifsCourants: 0.230,
+          immeublesPrixAchat: 31.841, incorporels: 10.372, goodwill: 10.176, impotsDifferesActifs: 0,
+          totalBilan: 129.144, capitauxPropres: 89.842, minoritaires: 0, provisions: 0, dettesTotales: 39.302,
+          decoteStocks: 0.20, decoteCreances: 0,
+        },
+        rapp: ficheRapp("Michelmersh Brick (MBH)", "GBP", TSR_UK, MICHELMERSH),
+      },
+    },
     {
       id: "fnm-ferronordic", societe: "Ferronordic", code: "FNM", place: "Nasdaq Stockholm", devise: "SEK", date: "2026-12-03",
       page: "analyses/fnm-ferronordic.html",

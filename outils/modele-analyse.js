@@ -27,7 +27,7 @@ function placer(reperes, X, W) {
   return reperes;
 }
 
-function echelle(r, v, unite, netNet, etroit) {
+function echelle(r, v, unite, netNet, etroit, d = 0) {
   const W = etroit ? 320 : 660, haut = Math.max(r.vantParAction, r.vaneParAction || 0, v.cours) * 1.06;
   const pas = [1, 2, 2.5, 5, 10].map((m) => m * 10 ** Math.floor(Math.log10(haut / (etroit ? 3 : 6)))).find((p) => haut / p <= (etroit ? 4 : 7));
   const pm = netNet ? r.prixMaxNetNet : r.prixMaxNetEstate;
@@ -40,11 +40,11 @@ function echelle(r, v, unite, netNet, etroit) {
     { nom: "VANN", val: r.vannParAction, rang: "bas" },
     { nom: "VANE", val: r.vaneParAction, rang: "haut" },
     { nom: etroit ? "VANT" : "VANT (objectif)", val: r.vantParAction, rang: "haut" },
-  ].map((p) => ({ ...p, texte: nb(p.val) + " " + unite })).sort((a, b) => a.val - b.val), X, W);
-  const o = [`<svg class="echelle ${etroit ? "echelle-etroite" : "echelle-large"}" viewBox="0 0 ${W} 148" role="img" aria-label="Cours de ${nb(v.cours)} ${unite} comparé à la VANN (${nb(r.vannParAction)} ${unite}), au prix maximal d'achat (${nb(pm)} ${unite}), à la VANE (${nb(r.vaneParAction)} ${unite}) et à la VANT (${nb(r.vantParAction)} ${unite})">`];
+  ].map((p) => ({ ...p, texte: nb(p.val, d) + " " + unite })).sort((a, b) => a.val - b.val), X, W);
+  const o = [`<svg class="echelle ${etroit ? "echelle-etroite" : "echelle-large"}" viewBox="0 0 ${W} 148" role="img" aria-label="Cours de ${nb(v.cours, d)} ${unite} comparé à la VANN (${nb(r.vannParAction, d)} ${unite}), au prix maximal d'achat (${nb(pm)} ${unite}), à la VANE (${nb(r.vaneParAction)} ${unite}) et à la VANT (${nb(r.vantParAction)} ${unite})">`];
   if (pm > 0) o.push(`<rect class="zone-achat" x="${X(0)}" y="58" width="${(X(pm) - X(0)).toFixed(1)}" height="16" rx="3"/>`);
   o.push(`<line class="axe" x1="${X(min)}" x2="${X(max)}" y1="66" y2="66"/>`);
-  for (let t = min; t <= max + 1e-9; t += pas) o.push(`<text class="graduation" x="${X(t).toFixed(1)}" y="144" text-anchor="middle">${nb(t)}</text>`);
+  for (let t = min; t <= max + 1e-9; t += pas) o.push(`<text class="graduation" x="${X(t).toFixed(1)}" y="144" text-anchor="middle">${nb(t, pas < 1 ? (pas < 0.1 ? 2 : 1) : 0)}</text>`);
   for (const p of reperes) {
     const h = p.rangFinal === "haut", x = p.x.toFixed(1), dx = p.ancre === "end" ? -4 : p.ancre === "start" ? 4 : 0;
     o.push(`<line class="repere${p.cours ? " cours" : ""}" x1="${x}" x2="${x}" y1="${h ? 40 : 66}" y2="${h ? 66 : 92}"/>`);
@@ -71,7 +71,7 @@ function genererPage(racine, c) {
   const M = require(path.join(racine, "js/methodes.js"));
   const P = require(path.join(racine, "js/analyses-publiees.js")).find((p) => p.id === c.id);
   const v = P.fiches.vann, rf = P.fiches.rapp, u = c.unite, mu = "M" + u;
-  const m = (x) => nb(x) + " " + u, mm = (x, d = 1) => nb(x, d);
+  const m = (x) => nb(x, c.decimales || 0) + " " + u, mm = (x, d = 1) => nb(x, d);
   const r = D.analyser(v), netNet = r.verdict.code === "net-net";
   const annees = Array.from({ length: 8 }, (_, i) => Object.fromEntries(["annee", "actions", "chiffreAffaires", "fraisGeneraux", "coutVentes", "stocks", "fondsPropres", "dividende", "cours"].map((k) => [k, rf[`a${i}_${k}`]])));
   const rapp = M.rapp(annees, rf.tsr), R = Object.fromEntries(rapp.ratios.map((x) => [x.cle, x]));
@@ -126,7 +126,7 @@ ${c.sectionTete ? "\n  " + T(c.sectionTete) + "\n" : ""}
 
   <section class="bloc">
     <h2>Le cours face aux valeurs de la méthode</h2>
-    ${echelle(r, v, u, netNet, false)}${echelle(r, v, u, netNet, true)}
+    ${echelle(r, v, u, netNet, false, c.decimales || 0)}${echelle(r, v, u, netNet, true, c.decimales || 0)}
     <p class="note">${c.noteEchelle ? T(c.noteEchelle) : `Zone verte : prix auxquels la méthode autorise l'achat (70 % de la ${netNet ? "VANN" : "VANE"} ou moins). Valeurs par action, en ${c.uniteLongue}.`}</p>
   </section>
 
@@ -191,11 +191,11 @@ ${c.sectionTete ? "\n  " + T(c.sectionTete) + "\n" : ""}
       <thead><tr><th scope="col">Exercice</th>${annees.map((a) => `<th scope="col" class="num">${a.annee}</th>`).join("")}</tr></thead>
       <tbody>
         <tr><td>Actions (millions)</td>${annees.map((a) => `<td class="num">${nb(a.actions, 3)}</td>`).join("")}</tr>
-        <tr><td>Chiffre d'affaires (Md${u})</td>${annees.map((a) => `<td class="num">${nb(a.chiffreAffaires == null ? NaN : a.chiffreAffaires / 1000, 1)}</td>`).join("")}</tr>
+        <tr><td>Chiffre d'affaires (${c.caEnMillions ? "M" : "Md"}${u})</td>${annees.map((a) => `<td class="num">${nb(a.chiffreAffaires == null ? NaN : a.chiffreAffaires / (c.caEnMillions ? 1 : 1000), 1)}</td>`).join("")}</tr>
         <tr><td>Frais généraux ÷ CA</td>${annees.map((a) => `<td class="num">${pct(a.fraisGeneraux / a.chiffreAffaires)}</td>`).join("")}</tr>
         <tr><td>Durée de stockage (jours)</td>${annees.map((a) => `<td class="num">${nb((a.stocks / a.coutVentes) * 365)}</td>`).join("")}</tr>
         <tr><td>Fonds propres par action</td>${annees.map((a) => `<td class="num">${nb(a.fondsPropres / a.actions, c.decimalesParAction || 0)}</td>`).join("")}</tr>
-        <tr><td>Dividende par action</td>${annees.map((a) => `<td class="num">${nb(a.dividende, c.decimalesParAction || 0)}</td>`).join("")}</tr>
+        <tr><td>Dividende par action</td>${annees.map((a) => `<td class="num">${nb(a.dividende, c.decimalesDividende ?? c.decimalesParAction ?? 0)}</td>`).join("")}</tr>
         <tr><td>Cours fin décembre</td>${annees.map((a) => `<td class="num">${nb(a.cours, c.decimalesParAction || 0)}</td>`).join("")}</tr>
       </tbody>
     </table></div>
