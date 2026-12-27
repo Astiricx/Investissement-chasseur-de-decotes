@@ -450,6 +450,30 @@
     verifier("Réseau : limite de requêtes → arrêt et diagnostic", JSON.stringify([limite.diagnostic, limite.misAJour]), JSON.stringify(["limite", 0]));
   }
 
+  // Dossiers complémentaires des pages publiées (sous Node seulement : ces fichiers ne servent qu'à générer les pages).
+  if (sousNode) {
+    const { calculer, DOSSIERS } = require("../outils/modele-complements.js"), fs = require("fs"), chemin = require("path");
+    const pages = Publiees.filter((p) => p.page).map((p) => ({ p, d: DOSSIERS[p.id], c: DOSSIERS[p.id] && calculer(p.id) }));
+    const fautes = (f) => pages.filter((x) => !x.d || f(x)).map((x) => x.p.id).join(" ");
+    verifier("Dossiers : un dossier par analyse publiée", fautes(() => false), "");
+    verifier("Dossiers : actions en circulation = celles de la fiche (à 100 près)", fautes(({ p, c }) => Math.abs(c.enCirculation - p.fiches.vann.nbActions * 1e6) > 100), "");
+    verifier("Dossiers : coût − amorti = valeur nette pour chaque nature de bien", fautes(({ d }) => ((d.immo.types || {}).lignes || []).some(([, a, b, v]) => a != null && b != null && v != null && Math.abs(a - b - v) > 0.11)), "");
+    verifier("Dossiers : autant de montants que d'échéances", fautes(({ d }) => d.dettes.lignes.some(([, v]) => v.length !== d.dettes.colonnes.length)), "");
+    verifier("Dossiers : dix exercices ou plus affichés, dans l'ordre", fautes(({ d }) => d.flux.annees.length < 10 || d.flux.annees.some((a, i, t) => i && a[0] !== t[i - 1][0] + 1)), "");
+    const html = (p) => fs.readFileSync(chemin.join(__dirname, "..", p.page), "utf8");
+    verifier("Dossiers : les cinq sections figurent dans chaque page", fautes(({ p }) => ["inities", "autocontrole", "flux", "dettes", "immobilier"].some((k) => !html(p).includes(`id="${k}"`) || !html(p).includes(`href="#${k}"`))), "");
+    verifier("Dossiers : aucune valeur cassée dans les pages", fautes(({ p }) => /NaN|undefined|Infinity|\bnull\b/.test(html(p))), "");
+    const dossier = (id) => pages.find((x) => x.p.id === id), dette = (id) => dossier(id).c.totalDettes;
+    verifier("Dossier Michelmersh : dettes = total du bilan (39,302 M£)", arrondi(dette("mbh-michelmersh-brick"), 3), dossier("mbh-michelmersh-brick").p.fiches.vann.dettesTotales);
+    verifier("Dossiers SYTS et Dongil : dettes = total du bilan (Md₩)", JSON.stringify([arrondi(dette("002170-syts"), 1), arrondi(dette("004890-dongil-industries"), 1)]), JSON.stringify([24.6, 57.8]));
+    verifier("Dossier Sun A. Kaken : échéancier (4 908,9 M¥)", arrondi(dette("4234-sun-a-kaken"), 1), 4908.9);
+    verifier("Dossier Showa Paxxs : échéancier (1 210,4 M¥)", arrondi(dette("3954-showa-paxxs"), 1), 1210.4);
+    const sites = dossier("4234-sun-a-kaken").d.immo.sites.lignes;
+    verifier("Dossier Sun A. Kaken : la somme des sites redonne les terrains et bâtiments du groupe", JSON.stringify([3, 4].map((i) => Math.round(sites.reduce((t, l) => t + l[i], 0)))), JSON.stringify([2463, 2500]));
+    verifier("Dossier Dongil : la somme des rachats redonne l'autocontrôle", dossier("004890-dongil-industries").c.prog.reduce((t, x) => t + x.nb, 0), 283689);
+    verifier("Dossier Ferronordic : achats d'initiés sur trois ans (143 425 titres à 44,92 SEK)", JSON.stringify([dossier("fnm-ferronordic").c.titresAchetes, arrondi(dossier("fnm-ferronordic").c.coursMoyen, 2)]), JSON.stringify([143425, 44.92]));
+  }
+
   const pret = testsCoffre().then(testsReseau).catch((e) => verifier("Coffre : exécution sans erreur (" + e.message + ")", false, true)).then(() => {
     const reussis = resultats.filter((r) => r.ok).length;
     const bilan = { resultats, reussis, total: resultats.length, ok: reussis === resultats.length };

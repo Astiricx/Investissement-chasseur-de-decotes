@@ -52,6 +52,7 @@ Ouvrir `index.html` dans un navigateur. Pour lancer les tests seuls : `node js/t
 
 - Onglet Analyse, liste « Analyses publiées » : la fiche remplit les outils concernés (VANN / VANE, RAPP) ; « Enregistrer la fiche » la copie dans le coffre.
 - Les montants restent dans la devise des comptes de la société (liste « Devise des comptes »). Le portefeuille et le journal restent en euros : pour une société étrangère, le prix payé et l'objectif sont à convertir au cours du jour.
+- Depuis le 27 décembre 2026, chaque page comprend un dossier complémentaire (sections 8 à 12) : achats d'initiés sur trois ans, actions auto-détenues et rachats, trésorerie d'exploitation sur dix ans, dettes par échéance, immobilier par nature. Les données sont dans `outils/dossiers.js`, le rendu et les calculs dans `outils/modele-complements.js`. « n.d. » signale une donnée non publiée ou non trouvée.
 - Chaque page de synthèse (`analyses/…`) détaille les sources, les calculs pas à pas, la sensibilité et le plan d'action. Les tests vérifient que la fiche redonne exactement les chiffres de la page.
 - [Daewon Sanup (005710, Séoul)](analyses/005710-daewon-sanup.html), 18 novembre 2026 : Net-Net (49,5 % de la VANN), trésorerie supérieure à deux fois la capitalisation.
 - [SYTS (002170, Séoul)](analyses/002170-syts.html), 18 novembre 2026 : Net-Net (41,1 % de la VANN), trésorerie nette supérieure à la capitalisation.

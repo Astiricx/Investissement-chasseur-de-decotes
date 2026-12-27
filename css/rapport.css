@@ -37,3 +37,14 @@
   .echelle-large { display: none; }
   .echelle-etroite { display: block; }
 }
+/* Dossier complémentaire (sections 8 à 12). */
+.rapport-page section.bloc { scroll-margin-top: 80px; }
+.rapport-page h3 { font-size: 1rem; margin: 6px 0 0; }
+.barres .barre { fill: var(--v1); }
+.barres .barre.negative { fill: var(--v2); }
+.barres .axe { stroke-width: 1; }
+.rapport-page .table-large { min-width: 720px; }
+.rapport-page .table-texte td.num, .rapport-page .table-texte th.num { white-space: normal; text-align: left; }
+.rapport-page .table-dossier th.num { white-space: normal; vertical-align: bottom; }
+.rapport-page .table-dossier td:first-child { min-width: 108px; }
+@media (max-width: 560px) { .rapport-page .table-dossier th, .rapport-page .table-dossier td { padding-left: 5px; padding-right: 5px; } }

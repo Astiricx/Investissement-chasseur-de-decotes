@@ -6,6 +6,7 @@ const racine = process.argv[2] || path.join(__dirname, "..");
 const D = require(path.join(racine, "js/calc.js"));
 const M = require(path.join(racine, "js/methodes.js"));
 const P = require(path.join(racine, "js/analyses-publiees.js")).find((p) => p.id === "4234-sun-a-kaken");
+const K = require("./modele-complements.js").complements(P.id, P);
 const v = P.fiches.vann, rf = P.fiches.rapp;
 
 const nb = (x, d = 0) => new Intl.NumberFormat("fr-FR", { minimumFractionDigits: d, maximumFractionDigits: d }).format(x);
@@ -176,6 +177,7 @@ const html = `<!doctype html>
     </ul>
   </section>
 
+  ${K.tete}
   <section class="bloc">
     <h2>1. La société</h2>
     <p>Sun A. Kaken (サンエー化研), basée à Tokyo, transforme des plastiques en films et en emballages. Elle a trois activités. Les chiffres sont ceux du premier semestre 2026-2027 (avril à septembre).</p>
@@ -286,6 +288,7 @@ const html = `<!doctype html>
     </ul>
   </section>
 
+  ${K.sections}
   <section class="bloc">
     <h2>Sources</h2>
     <ul class="sources">
@@ -294,7 +297,7 @@ const html = `<!doctype html>
       <li>IR Bank : <a href="https://irbank.net/E01052/results">synthèse sur dix ans</a>, <a href="https://irbank.net/E01052/S100YK61/bs">bilan du rapport annuel 2025-2026</a> (bâtiments bruts, impôts différés), <a href="https://irbank.net/E01052/S100ZFTD/pl">compte de résultat semestriel</a>, <a href="https://irbank.net/E01052/holder">grands actionnaires</a>, rapports annuels 2019 à 2026 (chiffres de la RAPP)</li>
       <li>Kabutan : <a href="https://kabutan.jp/stock/kabuka?code=4234&amp;ashi=day">cours quotidiens</a>, <a href="https://kabutan.jp/stock/kabuka?code=4234&amp;ashi=mon">mensuels</a> (cours de fin mars et cours du ${MAJ.date}) et <a href="https://kabutan.jp/stock/finance?code=4234">fonds propres par action</a></li>
       <li><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/eresul/eresul20261105.htm">Ministère des Finances japonais, adjudication des obligations à 10 ans du 05/11/2026</a> (rendement moyen 2,768 %)</li>
-      <li><a href="https://www.mitrade.com/insights/news/live-news/article-1-2237028-20261106">Cours EUR/JPY d'environ 176,8 (06/11/2026)</a></li>
+      <li><a href="https://www.mitrade.com/insights/news/live-news/article-1-2237028-20261106">Cours EUR/JPY d'environ 176,8 (06/11/2026)</a></li>${K.sources}
     </ul>
   </section>
 

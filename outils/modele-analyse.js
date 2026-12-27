@@ -2,6 +2,7 @@
    (js/analyses-publiees.js), des modules de calcul de l'application (js/calc.js, js/methodes.js) et d'une
    configuration de textes propre à chaque société. Aucun chiffre calculé n'est recopié à la main. */
 const fs = require("fs"), path = require("path");
+const { complements } = require("./modele-complements.js");
 
 const nb = (x, d = 0) => (Number.isFinite(x) ? new Intl.NumberFormat("fr-FR", { minimumFractionDigits: d, maximumFractionDigits: d }).format(x) : "–");
 const pct = (x, d = 1) => (Number.isFinite(x) ? nb(x * 100, d) + " %" : "–");
@@ -81,6 +82,7 @@ function genererPage(racine, c) {
   const lot = v.cours / c.eur;
   const verdictLigne = (s) => (s.verdict.code === "net-net" ? ["ok", "Net-Net"] : s.verdict.code === "net-estate" ? ["ok", "Net-Estate"] : ["ko", "Attendre"]);
   const T = (x) => (typeof x === "function" ? x(ctx) : x);
+  const K = complements(c.id, P);
 
   const html = `<!doctype html>
 <html lang="fr">
@@ -136,6 +138,7 @@ ${c.sectionTete ? "\n  " + T(c.sectionTete) + "\n" : ""}
     </ul>
   </section>
 
+  ${K.tete}
   <section class="bloc">
     <h2>1. La société</h2>
     ${T(c.societe)}
@@ -222,9 +225,10 @@ ${c.sectionTete ? "\n  " + T(c.sectionTete) + "\n" : ""}
     </ul>
   </section>
 
+  ${K.sections}
   <section class="bloc">
     <h2>Sources</h2>
-    <ul class="sources">${T(c.sources).map((x) => `\n      <li>${x}</li>`).join("")}
+    <ul class="sources">${T(c.sources).map((x) => `\n      <li>${x}</li>`).join("")}${K.sources}
     </ul>
   </section>
 

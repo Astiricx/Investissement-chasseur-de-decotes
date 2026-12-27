@@ -6,6 +6,7 @@ const racine = process.argv[2] || path.join(__dirname, "..");
 const D = require(path.join(racine, "js/calc.js"));
 const M = require(path.join(racine, "js/methodes.js"));
 const P = require(path.join(racine, "js/analyses-publiees.js")).find((p) => p.id === "3954-showa-paxxs");
+const K = require("./modele-complements.js").complements(P.id, P);
 const v = P.fiches.vann, rf = P.fiches.rapp;
 
 const nb = (x, d = 0) => new Intl.NumberFormat("fr-FR", { minimumFractionDigits: d, maximumFractionDigits: d }).format(x);
@@ -164,6 +165,7 @@ const html = `<!doctype html>
     </ul>
   </section>
 
+  ${K.tete}
   <section class="bloc">
     <h2>1. La société</h2>
     <p>Showa Paxxs fabrique des emballages industriels. Son cœur de métier est le sac en papier kraft de grande contenance (ciment, résines, produits chimiques, alimentaire). Elle produit aussi des films plastiques et des conteneurs souples, et loue de l'immobilier. Elle compte 4 filiales consolidées, dont une en Thaïlande, et 681 salariés.</p>
@@ -264,6 +266,7 @@ const html = `<!doctype html>
     </ul>
   </section>
 
+  ${K.sections}
   <section class="bloc">
     <h2>Sources</h2>
     <ul class="sources">
@@ -274,7 +277,7 @@ const html = `<!doctype html>
       <li>Annonce du dividende intermédiaire du 20/11/2026 (25 ¥ par action, prévision annuelle de 50 ¥), relayée par Kabutan</li>
       <li>Kabutan : <a href="https://kabutan.jp/stock/kabuka?code=3954&amp;ashi=day">cours quotidiens</a> et <a href="https://kabutan.jp/stock/kabuka?code=3954&amp;ashi=mon">mensuels</a> (cours de fin mars et cours du ${MAJ.date})</li>
       <li><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/eresul/eresul20261105.htm">Ministère des Finances japonais, adjudication des obligations à 10 ans du 05/11/2026</a> (rendement moyen 2,768 %)</li>
-      <li><a href="https://www.mitrade.com/insights/news/live-news/article-1-2237028-20261106">Cours EUR/JPY d'environ 176,8 (06/11/2026)</a></li>
+      <li><a href="https://www.mitrade.com/insights/news/live-news/article-1-2237028-20261106">Cours EUR/JPY d'environ 176,8 (06/11/2026)</a></li>${K.sources}
     </ul>
   </section>
 
