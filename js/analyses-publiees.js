@@ -143,7 +143,50 @@
     cours: [36900, 37950, 57500, 50800, 48650, 50300, 52800, 69500],
   };
 
+  // Pernod Ricard : exercices clos fin juin, millions d'euros (dividende et cours en euros). Sources : documents
+  // d'enregistrement universel 2018-2019 à 2025-2026. Actions : moyenne pondérée publiée (bénéfice par action non dilué).
+  // Frais : frais de structure seuls (hors publicité et promotion). Fonds propres : part du groupe. Cours de fin juin.
+  const PERNOD = {
+    annees: ["2019", "2020", "2021", "2022", "2023", "2024", "2025", "2026"],
+    actions: [264.173497, 262.858086, 260.796076, 259.031734, 256.048280, 252.595588, 251.515214, 251.763968],
+    ca: [9182, 8448, 8824, 10701, 12137, 11598, 10959, 9404],
+    frais: [1556, 1499, 1477, 1751, 1959, 1987, 1886, 1663],
+    cout: [3533, 3361, 3531, 4228, 4891, 4623, 4443, 3909],
+    stocks: [5756, 6167, 6555, 7369, 8104, 8255, 8418, 8470],
+    fondsPropres: [15987, 13968, 14829, 15944, 15717, 15749, 15212, 15500],
+    dividendes: [3.12, 2.66, 3.12, 4.12, 4.70, 4.70, 4.70, 4.70],
+    cours: [162.05, 140.05, 187.20, 175.30, 202.40, 126.70, 84.60, 63.86],
+  };
+  const TSR_FR = 0.0469; // OAT française à 10 ans, 24 décembre 2026 (Investing.com)
+
   const PUBLIEES = Object.freeze([
+    {
+      id: "ri-pernod-ricard", societe: "Pernod Ricard", code: "RI", place: "Euronext Paris", devise: "EUR", date: "2026-12-27",
+      page: "analyses/ri-pernod-ricard.html",
+      resume: "Hors méthode : VANN, VANE et VANT négatives (la valeur est dans les marques, et les dettes dépassent l'actif courant). Cours de 68,08 €. RAPP : 1 conforme, 2 à surveiller, 1 alerte (stocks). Grille qualité : 2 critères sur 8.",
+      fiches: {
+        // Bilan consolidé audité au 30 juin 2026 (document d'enregistrement universel du 16/09/2026), millions d'euros.
+        // Actions : 258 403 337 émises (après le dividende en actions du 18/12/2026) moins 588 766 auto-détenues (30/06/2026).
+        // Stocks décotés de 20 % (durée de stockage en forte hausse). Autres actifs courants : impôts 80, divers 476, dérivés 6,
+        // actifs destinés à la vente 6, arrondi −1. Immeubles : coût brut des terrains (436) et bâtiments (2 467), hors biens
+        // loués (20 et 553). Provisions : 310 + 216 (retraites) + 125. Dettes : passif 20 757 moins ces provisions.
+        vann: {
+          nom: "Pernod Ricard (RI)", devise: "EUR", cours: 68.08, nbActions: 257.814571, chiffreAffaires: 9404,
+          tresorerie: 1993, creances: 1372, stocks: 8470, autresActifsCourants: 567,
+          immeublesPrixAchat: 2330, incorporels: 11542, goodwill: 6458, impotsDifferesActifs: 1523,
+          totalBilan: 37297, capitauxPropres: 15500, minoritaires: 1040, provisions: 651, dettesTotales: 20106,
+          decoteStocks: 0.20, decoteCreances: 0,
+        },
+        rapp: ficheRapp("Pernod Ricard (RI)", "EUR", TSR_FR, PERNOD),
+        // Frais : publicité et promotion (1 409) + structure (1 663). Intérêts : dette (474) + loyers (20). Dette à long terme :
+        // obligations, loyers et autres dettes financières à plus d'un an. R&D : montant non publié. Résultat net part du groupe.
+        qualite: {
+          nom: "Pernod Ricard (RI)", resultatNetDebut: 1455, annees: 7, chiffreAffaires: 9404, resultatBrut: 5495, resultatNet: 1203,
+          frais: 1409 + 1663, resultatExploitation: 2162, interets: 474 + 20, detteLT: 11613 + 356 + 115, totalDettes: 20757,
+          capitauxPropres: 16540, capex4ans: 702 + 773 + 667 + 391, resultatNet4ans: 2262 + 1476 + 1626 + 1203,
+        },
+      },
+    },
     {
       id: "mbh-michelmersh-brick", societe: "Michelmersh Brick", code: "MBH", place: "AIM Londres", devise: "GBP", date: "2026-12-19",
       page: "analyses/mbh-michelmersh-brick.html",

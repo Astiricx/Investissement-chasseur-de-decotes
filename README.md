@@ -50,10 +50,11 @@ Ouvrir `index.html` dans un navigateur. Pour lancer les tests seuls : `node js/t
 
 ## Analyses publiées
 
-- Onglet Analyse, liste « Analyses publiées » : la fiche remplit les outils concernés (VANN / VANE, RAPP) ; « Enregistrer la fiche » la copie dans le coffre.
+- Onglet Analyse, liste « Analyses publiées » : la fiche remplit les outils concernés (VANN / VANE, RAPP et, pour Pernod Ricard, Qualité) ; « Enregistrer la fiche » la copie dans le coffre.
 - Les montants restent dans la devise des comptes de la société (liste « Devise des comptes »). Le portefeuille et le journal restent en euros : pour une société étrangère, le prix payé et l'objectif sont à convertir au cours du jour.
 - Depuis le 27 décembre 2026, chaque page comprend un dossier complémentaire (sections 8 à 12) : achats d'initiés sur trois ans, actions auto-détenues et rachats, trésorerie d'exploitation sur dix ans, dettes par échéance, immobilier par nature. Les données sont dans `outils/dossiers.js`, le rendu et les calculs dans `outils/modele-complements.js`. « n.d. » signale une donnée non publiée ou non trouvée.
 - Chaque page de synthèse (`analyses/…`) détaille les sources, les calculs pas à pas, la sensibilité et le plan d'action. Les tests vérifient que la fiche redonne exactement les chiffres de la page.
+- [Pernod Ricard (RI, Paris)](analyses/ri-pernod-ricard.html), 27 décembre 2026 : hors méthode (VANN, VANE et VANT négatives, la valeur est dans les marques). La page y ajoute la grille « Qualité » (2 critères sur 8) et les repères de marché.
 - [Daewon Sanup (005710, Séoul)](analyses/005710-daewon-sanup.html), 18 novembre 2026 : Net-Net (49,5 % de la VANN), trésorerie supérieure à deux fois la capitalisation.
 - [SYTS (002170, Séoul)](analyses/002170-syts.html), 18 novembre 2026 : Net-Net (41,1 % de la VANN), trésorerie nette supérieure à la capitalisation.
 - [Dongil Industries (004890, Séoul)](analyses/004890-dongil-industries.html), 18 novembre 2026 : Net-Net très profond (27,5 % de la VANN), deux alertes RAPP.
@@ -70,7 +71,7 @@ Ouvrir `index.html` dans un navigateur. Pour lancer les tests seuls : `node js/t
 - Itération 3 : actualisation des cours (Yahoo Finance, conversion en euros, rapport détaillé), journal des opérations avec mise à jour proposée de la ligne et du cash, place de cotation.
 - Itération 4 : classes d'actifs (actions décotées, ETF, or et matières premières), répartition, jauge du cash 5-15 %, courbe d'évolution (un point par jour), plus-value latente, simulateur d'intérêts composés ; analyses RAPP, holding et mine avec fiches enregistrées dans le coffre.
 - Itération 5 : carnet de bord (thèse obligatoire avant tout achat, raison de vente, notes de suivi, rotation sur 12 mois), radar de l'« action idéale » (critères Buffett, exemple Apple 10-K 2025), suivi des gérants, assurance anti-krach, momentum 12-1 activable seulement après acceptation explicite.
-- Analyses publiées : Showa Paxxs, Sun A. Kaken (Japon) ; Daewon Sanup, SYTS, Dongil Industries, Chokwang Leather (Corée, montants en wons) ; Ferronordic (Suède, montants en couronnes) ; Michelmersh Brick (Royaume-Uni, montants en livres) et devise des comptes dans les outils VANN / VANE et RAPP.
+- Analyses publiées : Showa Paxxs, Sun A. Kaken (Japon) ; Daewon Sanup, SYTS, Dongil Industries, Chokwang Leather (Corée, montants en wons) ; Ferronordic (Suède, montants en couronnes) ; Michelmersh Brick (Royaume-Uni, montants en livres) ; Pernod Ricard (France) et devise des comptes dans les outils VANN / VANE et RAPP.
 - À venir : installation sur téléphone (application web hors connexion).
 
 ## Sources des chiffres cités dans l'interface

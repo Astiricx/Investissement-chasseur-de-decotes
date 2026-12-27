@@ -40,7 +40,7 @@ function echelle(r, v, unite, netNet, etroit, d = 0) {
     { nom: etroit ? "Prix max (70 %)" : `Prix max (70 % ${netNet ? "VANN" : "VANE"})`, val: pm, rang: "bas" },
     { nom: "VANN", val: r.vannParAction, rang: "bas" },
     { nom: "VANE", val: r.vaneParAction, rang: "haut" },
-    { nom: etroit ? "VANT" : "VANT (objectif)", val: r.vantParAction, rang: "haut" },
+    { nom: etroit || !(r.vantParAction > 0) ? "VANT" : "VANT (objectif)", val: r.vantParAction, rang: "haut" },
   ].map((p) => ({ ...p, texte: nb(p.val, d) + " " + unite })).sort((a, b) => a.val - b.val), X, W);
   const o = [`<svg class="echelle ${etroit ? "echelle-etroite" : "echelle-large"}" viewBox="0 0 ${W} 148" role="img" aria-label="Cours de ${nb(v.cours, d)} ${unite} comparé à la VANN (${nb(r.vannParAction, d)} ${unite}), au prix maximal d'achat (${nb(pm)} ${unite}), à la VANE (${nb(r.vaneParAction)} ${unite}) et à la VANT (${nb(r.vantParAction)} ${unite})">`];
   if (pm > 0) o.push(`<rect class="zone-achat" x="${X(0)}" y="58" width="${(X(pm) - X(0)).toFixed(1)}" height="16" rx="3"/>`);
@@ -122,7 +122,7 @@ ${c.sectionTete ? "\n  " + T(c.sectionTete) + "\n" : ""}
   <div class="tuiles">
     <div class="indic"><p class="indic-titre">VANN par action</p><p class="indic-valeur">${m(r.vannParAction)}</p><p class="indic-detail">Cours = ${pct(r.coursSurVann)} de la VANN</p></div>
     <div class="indic"><p class="indic-titre">VANE par action</p><p class="indic-valeur">${m(r.vaneParAction)}</p><p class="indic-detail">Cours = ${pct(r.coursSurVane)} de la VANE</p></div>
-    <div class="indic"><p class="indic-titre">VANT (objectif)</p><p class="indic-valeur">${m(r.vantParAction)}</p><p class="indic-detail">Potentiel ${sig(r.potentiel, 0)}</p></div>
+    <div class="indic"><p class="indic-titre">VANT${r.vantParAction > 0 ? " (objectif)" : " par action"}</p><p class="indic-valeur">${m(r.vantParAction)}</p><p class="indic-detail">${r.vantParAction > 0 ? `Potentiel ${sig(r.potentiel, 0)}` : "Négative : pas d'objectif de cours"}</p></div>
     <div class="indic"><p class="indic-titre">Solvabilité maison</p><p class="indic-valeur">${pct(r.solvabilite)}</p><p class="indic-detail">Minimum de la méthode : 40 %</p></div>
   </div>
 
@@ -163,7 +163,7 @@ ${c.sectionTete ? "\n  " + T(c.sectionTete) + "\n" : ""}
     <p><strong>VANE</strong> = VANN + 80 % du prix d'achat historique des immeubles</p>
     <p class="calcul">${mm(r.vann)} + 80 % × ${mm(v.immeublesPrixAchat)} = <strong>${mm(r.vane)} ${mu}</strong>, soit <strong>${m(r.vaneParAction)}</strong> par action. Prix maximal Net-Estate (70 %) : ${m(r.prixMaxNetEstate)}.</p>
     <p><strong>VANT</strong> = capitaux propres − incorporels − goodwill − impôts différés actifs</p>
-    <p class="calcul">${mm(v.capitauxPropres)} − ${mm(v.incorporels)} − ${mm(v.goodwill)} − ${mm(v.impotsDifferesActifs)} = <strong>${mm(vantNum)} ${mu}</strong>, soit <strong>${m(r.vantParAction)}</strong> par action (objectif de vente).</p>
+    <p class="calcul">${mm(v.capitauxPropres)} − ${mm(v.incorporels)} − ${mm(v.goodwill)} − ${mm(v.impotsDifferesActifs)} = <strong>${mm(vantNum)} ${mu}</strong>, soit <strong>${m(r.vantParAction)}</strong> par action${r.vantParAction > 0 ? " (objectif de vente)" : ""}.</p>
     <p><strong>Solvabilité maison</strong> = fonds propres (avec minoritaires) ÷ (total du bilan − trésorerie)</p>
     <p class="calcul">${mm(v.capitauxPropres + v.minoritaires)} ÷ (${mm(v.totalBilan)} − ${mm(v.tresorerie)}) = <strong>${pct(r.solvabilite)}</strong> (solvabilité classique : ${pct(r.solvabiliteClassique)})</p>
     <div class="tableau-cadre"><table class="table-simple">
@@ -199,7 +199,7 @@ ${c.sectionTete ? "\n  " + T(c.sectionTete) + "\n" : ""}
         <tr><td>Durée de stockage (jours)</td>${annees.map((a) => `<td class="num">${nb((a.stocks / a.coutVentes) * 365)}</td>`).join("")}</tr>
         <tr><td>Fonds propres par action</td>${annees.map((a) => `<td class="num">${nb(a.fondsPropres / a.actions, c.decimalesParAction || 0)}</td>`).join("")}</tr>
         <tr><td>Dividende par action</td>${annees.map((a) => `<td class="num">${nb(a.dividende, c.decimalesDividende ?? c.decimalesParAction ?? 0)}</td>`).join("")}</tr>
-        <tr><td>Cours fin décembre</td>${annees.map((a) => `<td class="num">${nb(a.cours, c.decimalesParAction || 0)}</td>`).join("")}</tr>
+        <tr><td>${c.libelleCours || "Cours fin décembre"}</td>${annees.map((a) => `<td class="num">${nb(a.cours, c.decimalesParAction || 0)}</td>`).join("")}</tr>
       </tbody>
     </table></div>
     <div class="tableau-cadre"><table class="table-simple">
@@ -220,8 +220,8 @@ ${c.sectionTete ? "\n  " + T(c.sectionTete) + "\n" : ""}
     <ul>
       <li>${c.ligneAchat ? T(c.ligneAchat) : `N'acheter qu'à ${m(netNet ? r.prixMaxNetNet : r.prixMaxNetEstate)} ou moins (70 % de la ${netNet ? "VANN" : "VANE"}), avec un ordre à cours limité, sur un compte-titres donnant accès à la Bourse de Séoul : le titre n'est pas éligible au PEA. En Corée, on peut acheter une seule action à la fois (environ ${nb(lot, 2)} € au cours actuel, 1 € ≈ ${nb(c.eur, 1)} ${u}).`}</li>
       <li>Taille de ligne : 5 % du portefeuille au plus. ${T(c.liquidite)}</li>
-      <li>Objectif de vente : la VANT, soit ${m(r.vantParAction)}. Vendre aussi si le potentiel restant passe sous 20 % (cours au-dessus d'environ ${m(r.vantParAction / 1.2)} à VANT inchangée), ou si la solvabilité passe sous 40 %.</li>${T(c.planPlus || []).map((x) => `\n      <li>${x}</li>`).join("")}
-      <li>Dans l'application : onglet Analyse, puis « Analyses publiées » et « ${esc(P.societe)} ». Les outils VANN / VANE et RAPP se remplissent en ${c.uniteLongue}, et vous pouvez enregistrer la fiche dans votre coffre.</li>
+      <li>${c.ligneObjectif ? T(c.ligneObjectif) : `Objectif de vente : la VANT, soit ${m(r.vantParAction)}. Vendre aussi si le potentiel restant passe sous 20 % (cours au-dessus d'environ ${m(r.vantParAction / 1.2)} à VANT inchangée), ou si la solvabilité passe sous 40 %.`}</li>${T(c.planPlus || []).map((x) => `\n      <li>${x}</li>`).join("")}
+      <li>Dans l'application : onglet Analyse, puis « Analyses publiées » et « ${esc(P.societe)} ». Les outils ${c.outilsRemplis || "VANN / VANE et RAPP"} se remplissent en ${c.uniteLongue}, et vous pouvez enregistrer la fiche dans votre coffre.</li>
     </ul>
   </section>
 

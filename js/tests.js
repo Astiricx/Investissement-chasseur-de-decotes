@@ -344,6 +344,12 @@
   const mbh = coree("mbh-michelmersh-brick");
   verifier("Michelmersh Brick : VANN −0,07 £, VANE 0,21 £, VANT 0,76 £, exclue (fonds de roulement négatif)", JSON.stringify([arrondi(mbh.v.vannParAction, 2), arrondi(mbh.v.vaneParAction, 2), arrondi(mbh.v.vantParAction, 2), mbh.v.verdict.code, mbh.v.filtres.fondsDeRoulementPositif]), JSON.stringify([-0.07, 0.21, 0.76, "exclue", false]));
   verifier("Michelmersh Brick : potentiel +21,8 % (juste au-dessus du seuil de 20 %), solvabilité 70,1 %, RAPP 1 conforme et 3 alertes, décote des stocks suggérée", JSON.stringify([arrondi(mbh.v.potentiel, 3), arrondi(mbh.v.solvabilite, 3), mbh.r.synthese.ok, mbh.r.synthese.alerte, mbh.r.ratios[2].decoteSuggeree]), JSON.stringify([0.218, 0.701, 1, 3, true]));
+  const rip = coree("ri-pernod-ricard"), ripF = Publiees.find((x) => x.id === "ri-pernod-ricard").fiches;
+  verifier("Pernod Ricard : VANN −43,01 €, VANE −35,78 €, VANT −15,60 €, exclue (fonds de roulement négatif)", JSON.stringify([arrondi(rip.v.vannParAction, 2), arrondi(rip.v.vaneParAction, 2), arrondi(rip.v.vantParAction, 2), rip.v.verdict.code, rip.v.filtres.fondsDeRoulementPositif]), JSON.stringify([-43.01, -35.78, -15.6, "exclue", false]));
+  verifier("Pernod Ricard : solvabilité 46,9 %, RAPP 1 conforme, 2 à surveiller, 1 alerte, décote des stocks suggérée", JSON.stringify([arrondi(rip.v.solvabilite, 3), rip.r.synthese.ok, rip.r.synthese.vigilance, rip.r.synthese.alerte, rip.r.ratios[2].decoteSuggeree]), JSON.stringify([0.469, 1, 2, 1, true]));
+  verifier("Pernod Ricard : bilan équilibré (fonds propres + minoritaires + dettes + provisions = total)", ripF.vann.capitauxPropres + ripF.vann.minoritaires + ripF.vann.dettesTotales + ripF.vann.provisions, ripF.vann.totalBilan);
+  const ripQ = M.qualite(Object.assign({}, ripF.qualite, { resultatNetFin: ripF.qualite.resultatNet }));
+  verifier("Pernod Ricard : grille qualité, 2 critères respectés sur 8 (marges nette et brute)", JSON.stringify([ripQ.respectes, ripQ.evalues, ripQ.criteres.filter((c) => c.respecte).map((c) => c.cle)]), JSON.stringify([2, 8, ["margeNette", "margeBrute"]]));
   const fnm = coree("fnm-ferronordic");
   verifier("Ferronordic : VANN −91 SEK, VANE −67 SEK, VANT 78 SEK, exclue (fonds de roulement et solvabilité)", JSON.stringify([Math.round(fnm.v.vannParAction), Math.round(fnm.v.vaneParAction), Math.round(fnm.v.vantParAction), fnm.v.verdict.code, fnm.v.filtres.fondsDeRoulementPositif, fnm.v.filtres.solvabiliteSuffisante]), JSON.stringify([-91, -67, 78, "exclue", false, false]));
   verifier("Ferronordic : solvabilité 32,8 %, cours 59 % au-dessus de la VANT, RAPP 4 conformes sur des données partielles", JSON.stringify([arrondi(fnm.v.solvabilite, 3), arrondi(124 / fnm.v.vantParAction - 1, 2), fnm.r.synthese.ok, fnm.r.ratios[1].serie.length]), JSON.stringify([0.328, 0.59, 4, 2]));
@@ -466,6 +472,8 @@
     verifier("Dossiers : aucune valeur cassée dans les pages", fautes(({ p }) => /NaN|undefined|Infinity|\bnull\b/.test(html(p))), "");
     const dossier = (id) => pages.find((x) => x.p.id === id), dette = (id) => dossier(id).c.totalDettes;
     verifier("Dossier Michelmersh : dettes = total du bilan (39,302 M£)", arrondi(dette("mbh-michelmersh-brick"), 3), dossier("mbh-michelmersh-brick").p.fiches.vann.dettesTotales);
+    const ri = dossier("ri-pernod-ricard");
+    verifier("Dossier Pernod Ricard : emprunts (nominal 12 064 M€), achats d'initiés (2 691 548 titres à 66,64 €)", JSON.stringify([ri.c.dettes[0].total, ri.c.titresAchetes, arrondi(ri.c.coursMoyen, 2)]), JSON.stringify([12064, 2691548, 66.64]));
     verifier("Dossiers SYTS (fin 2025) et Dongil : dettes = total du bilan (Md₩)", JSON.stringify([arrondi(dette("002170-syts"), 1), arrondi(dette("004890-dongil-industries"), 1)]), JSON.stringify([20.8, 57.8]));
     verifier("Dossier Sun A. Kaken : échéancier (4 908,9 M¥)", arrondi(dette("4234-sun-a-kaken"), 1), 4908.9);
     verifier("Dossier Showa Paxxs : échéancier (1 204,3 M¥)", arrondi(dette("3954-showa-paxxs"), 1), 1204.3);
