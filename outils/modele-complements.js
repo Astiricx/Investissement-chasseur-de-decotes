@@ -65,10 +65,10 @@ function complements(id, P) {
   let inities = `<p>${I.intro}</p>`;
   if (c.achats.length) {
     const lignes = c.achats.map((a) => ({ c: [`${esc(a.date)}${a.hors ? "*" : ""}<br><span class="note">${esc(a.qui)}</span>`, nb(a.nb), prix(a.prix), connu(a.prix) ? nb((a.nb * a.prix) / 1e6, dMt) : "n.d."] }));
-    lignes.push({ total: true, c: ["Total sur trois ans", nb(c.titresAchetes), prix(c.coursMoyen), nb((c.coursMoyen * c.titresAvecPrix) / 1e6, dMt)] });
+    lignes.push({ total: true, c: ["Total sur trois ans", nb(c.titresAchetes), prix(c.coursMoyen), c.titresAvecPrix ? nb((c.coursMoyen * c.titresAvecPrix) / 1e6, dMt) : "n.d."] });
     inities += "\n    " + table(["Date et acheteur", "Titres achetés", "Cours moyen", `Montant (M${d.monnaie})`], lignes);
     const n = [];
-    if (c.titresAvecPrix < c.titresAchetes) n.push(`Cours moyen et montant du total : sur les ${nb(c.titresAvecPrix)} titres dont le prix est connu.`);
+    if (c.titresAvecPrix && c.titresAvecPrix < c.titresAchetes) n.push(`Cours moyen et montant du total : sur les ${nb(c.titresAvecPrix)} titres dont le prix est connu.`);
     if (c.achats.some((a) => a.hors)) n.push("* Juste avant la fenêtre de trois ans (elle commence le 27 décembre 2023) : pour information, hors total.");
     n.push(`Cours retenu dans cette analyse : ${prix(P.fiches.vann.cours, P.fiches.vann.cours % 1 ? 2 : 0)}.`);
     inities += `\n    <p class="note">${n.join(" ")}</p>`;
@@ -108,9 +108,12 @@ function complements(id, P) {
   // 12. Immobilier
   const M = d.immo, dm = M.types?.dec ?? 1;
   let immo = `<p>${M.intro}</p>`;
-  if (M.types) immo += "\n    <h3>" + esc(M.types.titre) + "</h3>\n    " + table([`En ${u}`, "Prix d'acquisition", "Amorti", "Valeur nette"], M.types.lignes.map(([n, a, b, v]) => ({ c: [esc(n), nb(a ?? NaN, dm), b === 0 ? "–" : nb(b ?? NaN, dm), nb(v ?? NaN, dm)] })));
-  if (M.sites) immo += `\n    <h3>Site par site</h3>\n    <p class="note">En ${u}, au ${esc(M.sites.date)}. Bâtiments et machines : valeur nette, après amortissement.</p>\n    ` + table(["Site", "Depuis", "Terrain (m²)", "Coût du terrain", "Coût par m²", "Bâtiments", "Machines"], M.sites.lignes.map(([n, a, s, t, b, k]) => ({ c: [esc(n), a || "n.d.", nb(s), nb(t, 1), prix((t * 1e6) / s, 0), nb(b, 1), nb(k ?? NaN, 1)] })), " table-large");
-  if (M.libre) immo += "\n    <h3>" + esc(M.libre.titre) + "</h3>\n    " + table(["", ...M.libre.colonnes], M.libre.lignes.map(([n, ...v]) => ({ c: [esc(n), ...v.map((x) => nb(x ?? NaN))] })));
+  if (M.types) immo += "\n    <h3>" + esc(M.types.titre) + "</h3>\n    " + table([`En ${u}`, M.types.cout || "Prix d'acquisition", "Amorti", "Valeur nette"], M.types.lignes.map(([n, a, b, v]) => ({ c: [esc(n), nb(a ?? NaN, dm), b === 0 ? "–" : nb(b ?? NaN, dm), nb(v ?? NaN, dm)] })));
+  if (M.sites) {
+    const det = M.sites.lignes.some((l) => connu(l[4])), dep = M.sites.lignes.some((l) => l[1]), garder = [true, dep, true, true, true, det, det], g = (l) => l.filter((_, i) => garder[i]);
+    immo += `\n    <h3>${esc(M.sites.titre || "Site par site")}</h3>\n    <p class="note">En ${u}, au ${esc(M.sites.date)}.${det ? " Bâtiments et machines : valeur nette, après amortissement." : ""}</p>\n    ` + table(g(["Site", "Depuis", "Terrain (m²)", "Coût du terrain", "Coût par m²", "Bâtiments", "Machines"]), M.sites.lignes.map(([n, a, s, t, b, k]) => ({ c: g([esc(n), a || "n.d.", nb(s), nb(t, 1), prix((t * (enMd ? 1e9 : 1e6)) / s, 0), nb(b ?? NaN, 1), nb(k ?? NaN, 1)]) })), det ? " table-large" : "");
+  }
+  if (M.libre) immo += "\n    <h3>" + esc(M.libre.titre) + "</h3>\n    " + table(["", ...M.libre.colonnes], M.libre.lignes.map(([n, ...v]) => ({ c: [esc(n), ...v.map((x) => typeof x === "string" ? x : nb(x ?? NaN, M.libre.dec || 0))] })));
   if (M.acquisitions) immo += "\n    <h3>Achats connus</h3>\n    " + table(["Bien ou société", "Date", "Prix payé"], M.acquisitions.map((l) => ({ c: l.map(esc) })), " table-texte");
   immo += "\n    " + puces(M.notes);
 

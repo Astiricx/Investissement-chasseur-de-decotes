@@ -40,6 +40,7 @@ const configs = [
       `<strong>Direction (RAPP) :</strong> 3 ratios conformes sur 4 (aucune dilution, frais tenus, stocks très bas). La création de valeur (+12 % par an) est forte, mais le cours a monté presque aussi vite, surtout en 2025.`,
       `<strong>Dividende faible :</strong> 250 ₩ pour 2025, soit ${pct(250 / v.cours)} au cours actuel et environ 7 % du bénéfice : l'argent s'accumule au bilan.`,
       `<strong>Points de vigilance :</strong> client quasi unique (Kia en Corée), filiale en Russie (6 % des ventes), famille fondatrice à 63 %.`,
+      `<strong>Gouvernance (ajout du 27 décembre 2026) :</strong> 38 % des achats passent par des sociétés liées, dont plusieurs appartiennent à la famille. Mi-décembre 2026, un tribunal a ouvert dix ans de comptes au fonds VIP. Cela peut révéler des abus, ou pousser à rendre l'argent aux actionnaires (voir la section 8).`,
       `<strong>En pratique :</strong> environ 115 millions de wons échangés par jour (environ 78 000 €). Le titre n'est pas éligible au PEA.`,
     ],
     societe: () => `<p>Daewon Sanup (대원산업), fondée en 1968, fabrique des sièges automobiles : c'est sa seule activité. En Corée, elle équipe des modèles Kia (Carnival, Niro, Stonic, Morning) ; ses filiales produisent en Chine, en Russie et au Viêt Nam. La société mère emploie 576 personnes.</p>
