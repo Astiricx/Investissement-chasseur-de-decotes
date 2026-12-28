@@ -544,4 +544,84 @@ module.exports = {
       lien("https://www.globenewswire.com/news-release/2026/04/22/3279336/0/en/Repeat-Norsk-Hydro-Primary-insiders-purchase-shares-under-Long-Term-Incentive-program-and-shares-to-employees.html", "Plans d'actions des dirigeants (22/04/2026)"),
     ],
   },
+  "6419-mars-group": {
+    releve: "28 décembre 2026", unite: "M¥", dec: 0, monnaie: "¥", decCours: 0,
+    bref: {
+      inities: "pas de registre public au Japon. Le président n'a ni acheté ni vendu : 680 000 actions depuis des années.",
+      auto: "24 % des actions émises ! 1,5 million rachetées en 2026, et le programme continue jusqu'en mars 2027. Aucune annulation.",
+      flux: "positive dix années sur dix, 46 Md¥ au total.",
+      dettes: "aucun emprunt bancaire. Seulement 0,6 Md¥ de crédit-bail, pour 35,7 Md¥ de trésorerie.",
+      immo: "26,6 Md¥ de terrains et bâtiments au coût d'origine, surtout à Gotemba et dans des immeubles loués. <strong>Pas de plus-value cachée évidente.</strong>",
+    },
+    inities: {
+      intro: "Le Japon n'a pas de registre public des achats de dirigeants : seules les participations de plus de 5 % sont déclarées. Voici donc les actions détenues par chaque dirigeant, d'après les rapports annuels (arrondies à la centaine).",
+      detentions: { colonnes: ["Juin 2023", "Juin 2024", "Juin 2025", "Juin 2026"], lignes: [["Akihiro Matsunami, président", 680000, 680000, 680000, 680000], ["M. Takahashi, administration", 9000, 10300, 11800, 11800], ["M. Kodaira, identification et rayons X", 6300, 7600, 8900, 8900], ["M. Akiyama, ventes", 6000, 6000, 6000, 6000]] },
+      notes: [
+        "Les petites hausses ressemblent à des attributions d'actions : la société en distribue chaque été aux dirigeants et salariés de ses filiales. Nous n'avons trouvé aucun achat volontaire en Bourse. <strong>Le signal est donc neutre.</strong>",
+        "Premier actionnaire : la société E.M Planning, avec 2 170 000 actions, un nombre stable depuis mars 2022 au moins. Deux autres actionnaires, qui déclarent leurs participations en même temps qu'elle, ont réduit les leurs de 680 000 à 480 000 actions chacun entre mars 2022 et mars 2025.",
+        "Un gros investisseur est parti : Hikari Tsushin détenait 9,5 % des actions en circulation en mars 2023, 3,3 % en mars 2025, et ne figure plus parmi les dix premiers en mars 2026.",
+      ],
+    },
+    auto: {
+      emises: 22720000, detenues: 5458749, date: "30 septembre 2026",
+      programmes: [
+        { periode: "15/03/2022 au 30/06/2022 (maximum : 400 000 actions)", nb: 373100, montant: 634.536 },
+        { periode: "13/09/2022 au 30/12/2022 (maximum : 400 000 actions)", nb: 286600, montant: 484.428 },
+        { periode: "15/05/2026 au 15/09/2026, programme terminé", nb: 1200000, montant: 3684.717 },
+        { periode: "30/10/2026 au 31/03/2027 : point au 30/11/2026", nb: 312300, montant: 1026.384 },
+      ],
+      notes: [
+        "<strong>Programme en cours :</strong> jusqu'à 1 200 000 actions et 4,2 Md¥, soit 6,95 % des actions en circulation. Fin novembre, il restait 887 700 actions à racheter. En comptant ces rachats, la société détient environ 5,77 millions d'actions, soit 25,4 % des titres émis.",
+        "<strong>Annulations : aucune.</strong> Le nombre d'actions émises n'a pas changé depuis septembre 2004. Une annulation serait une bonne nouvelle, car des actions gardées en réserve peuvent être remises en circulation.",
+        "C'est déjà arrivé : en juin 2023, la société a émis des bons de souscription au profit d'une société de Bourse. 1 500 000 actions ont ainsi été cédées jusqu'en mai 2024, pour environ 4,1 Md¥. Le reste des bons a été annulé en juin 2024.",
+        "Les salariés et dirigeants des filiales ont aussi reçu 259 500 actions en août 2023, 294 200 en août 2024, 16 600 en 2025 et 17 300 en août 2026.",
+      ],
+    },
+    flux: {
+      fin: "mars", annees: [[2017, 4061, 332], [2018, 1974, 608], [2019, 3652, 280], [2020, 4218, 2766], [2021, 2599, 101], [2022, 3567, 1977], [2023, 944, 1783], [2024, 6448, 1340], [2025, 10652, 845], [2026, 7815, 2240]],
+      notes: [
+        "<strong>Deux périodes à distinguer :</strong> environ 3 Md¥ par an jusqu'en 2023, puis 8,3 Md¥ par an de 2024 à 2026, grâce aux nouvelles machines et aux billets de 2024. La vérité des prochaines années est sans doute entre les deux.",
+        "2023 est l'année la plus faible, car la société a doublé ses stocks (de 2,8 à 5,6 Md¥) avant la hausse des ventes.",
+        "<strong>Premier semestre 2026-2027 :</strong> 4 390 M¥, contre 4 774 un an plus tôt. La baisse des stocks (1 117 M¥) y a contribué.",
+        EXCLU + " Exemple : 4 603 M¥ de ventes de titres en 2021-2022. Les investissements comptés ici sont les achats d'immobilisations corporelles.",
+      ],
+    },
+    dettes: {
+      date: "31 mars 2026", colonnes: ["D'ici mars 2027", "D'ici mars 2028", "D'ici mars 2029", "D'ici mars 2030", "D'ici mars 2031"], dec: 1,
+      lignes: [["Crédit-bail (taux moyen 3,5 %)", [231.608, 205.254, 166.957, 32.694, 0.530]]],
+      notes: [
+        "Au 30 septembre 2026 : 594 M¥. <strong>Il n'y a ni emprunt bancaire ni obligation.</strong>",
+        "Le reste du passif (8,1 Md¥) est fait de dettes courantes : fournisseurs, impôts, primes, et 3,1 Md¥ d'impôts différés, dus surtout si les titres sont vendus.",
+        "La société finance ses investissements et ses rachats avec sa propre trésorerie. La trésorerie a tout de même baissé de 3,6 Md¥ en six mois.",
+      ],
+    },
+    immo: {
+      intro: "En normes japonaises, un terrain reste inscrit à son prix d'acquisition (sauf dépréciation) et ne s'amortit pas. La colonne « coût du terrain » est donc proche du prix payé. « Depuis » indique l'ouverture du site ; la date exacte d'achat du terrain n'est pas publiée.",
+      sites: { date: "31 mars 2026", lignes: [
+        ["Siège et immeubles loués, Tokyo et autres (Mars Corporation)", null, 73739, 7069.859, 3162.767, 39.287],
+        ["Hôtel Mars Garden, gare de Hakata (Fukuoka)", "1999", 644, 653.632, 454.429, 28.659],
+        ["Usine Higashi-Fuji, Gotemba", "1989", 12299, 604.469, 351.141, 222.805],
+        ["Hôtel Mars Garden Wood, Gotemba", "2010", 26005, 553.241, 961.488, 76.474],
+        ["Centre logistique, Gotemba", "1995", 2692, 535.660, 227.046, 0],
+        ["Centre technique, Chofu (Tokyo)", null, 1250, 354.101, 97.895, 3.340],
+        ["Logements du personnel, Saitama et autres", null, 1202, 330.012, 57.227, 0.452],
+        ["Usine de Suwa (Nagano)", null, 11485, 204.015, 21.439, 0.569],
+        ["Entrepôt, Gotemba", null, 7654, 172.813, 93.350, 0],
+        ["Usine de Gotemba", null, 4047, 135.652, 552.889, 1.421],
+        ["Usine Mars Wintec, Sakaki (Nagano)", null, 5583, 115.017, 203.600, 36.916]] },
+      types: { titre: "Groupe entier, par nature, au 31 mars 2026", lignes: [["Terrains", 10728.5, 0, 10728.5], ["Bâtiments et constructions", 15841.8, 9042.3, 6799.4], ["Machines et véhicules", 492.6, 394.4, 98.2], ["Outillage et mobilier", 3066.4, 2887.7, 178.6]] },
+      notes: [
+        "<strong>Immeubles loués ou inoccupés :</strong> 8 121,6 M¥ au bilan, pour une valeur de marché de 8 109,3 M¥ (31 mars 2026). La société fait ce calcul elle-même, surtout d'après le barème fiscal des terrains. Il n'y a donc pas de grosse plus-value cachée à attendre de ce côté.",
+        "<strong>Achats récents :</strong> terrain et immeuble à Nonoichi (1 335 M¥) et à Kashiwa (513 M¥) en 2025-2026, puis 1 320 M¥ de terrains supplémentaires d'avril à septembre 2026. Une partie de l'argent va donc dans la pierre plutôt qu'aux actionnaires.",
+        "Hôtels et restaurants : 2,9 Md¥ d'actifs pour 87 M¥ de bénéfice en 2025-2026. C'est un rendement très faible.",
+        "Le terrain de l'hôtel de Hakata, à une minute de la gare, est inscrit pour environ 1 million de yens le mètre carré. Il vaut peut-être plus, mais nous n'avons pas trouvé d'évaluation.",
+      ],
+    },
+    sources: [
+      lien("https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YHFR.pdf", "Rapport annuel 2025-2026 (EDINET) : sites (p. 18-19), dirigeants (p. 29), immeubles loués (p. 69), échéances (p. 75)"),
+      lien("https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100W51N.pdf", "Rapports annuels 2024-2025") + ", " + lien("https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100TSMT.pdf", "2023-2024") + ", " + lien("https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100R9UB.pdf", "2022-2023") + ", " + lien("https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100OM34.pdf", "2021-2022") + ", " + lien("https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100J2W2.pdf", "2019-2020") + " et " + lien("https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100DIN8.pdf", "2017-2018") + " : flux, rachats, bons de souscription, actionnaires",
+      lien("https://www.release.tdnet.info/inbs/140120260908532830.pdf", "Fin du premier programme de rachat (septembre 2026)") + ", " + lien("https://www.release.tdnet.info/inbs/140120261102562894.pdf", "second programme : point d'octobre") + " et " + lien("https://japanir.jp/company/company-6419/ir/6419-20261201-01_wp_share_buyback/", "point de novembre"),
+      lien("https://irbank.net/E02424/share", "IR BANK : déclarations de participation de plus de 5 %"),
+    ],
+  },
 };

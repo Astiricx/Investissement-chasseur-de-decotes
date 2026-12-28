@@ -13,18 +13,20 @@ const BADGE = { ok: ["✓ Conforme", "ok"], vigilance: ["! À surveiller", "vg"]
 /** Place les étiquettes de l'échelle sans chevauchement (deux rangées, trois ancrages possibles). */
 function placer(reperes, X, W) {
   const rangs = { haut: [], bas: [] }, larg = (p) => Math.max(p.nom.length * 7.4, p.texte.length * 6.8) + 4;
-  for (const p of reperes) {
-    const autre = p.rang === "haut" ? "bas" : "haut";
-    const essais = [p.rang, autre].flatMap((r) => ["middle", "start", "end"].map((a) => [r, a]));
-    const x = X(p.val);
-    for (const [r, a] of essais) {
-      const w = larg(p), g = a === "middle" ? x - w / 2 : a === "start" ? x + 4 : x - 4 - w, d = g + w;
-      if (g < 2 || d > W - 2) continue;
-      if (rangs[r].some(([g2, d2]) => !(d + 6 < g2 || g - 6 > d2))) continue;
-      rangs[r].push([g, d]); Object.assign(p, { rangFinal: r, ancre: a, x }); break;
+  // Essais dans un ordre fixe, avec retour en arrière : un repère change de place si le suivant ne tient plus.
+  const poser = (i) => {
+    if (i === reperes.length) return true;
+    const p = reperes[i], autre = p.rang === "haut" ? "bas" : "haut", x = X(p.val), w = larg(p);
+    for (const r of [p.rang, autre]) for (const a of ["middle", "start", "end"]) {
+      const g = a === "middle" ? x - w / 2 : a === "start" ? x + 4 : x - 4 - w, d = g + w;
+      if (g < 2 || d > W - 2 || rangs[r].some(([g2, d2]) => !(d + 6 < g2 || g - 6 > d2))) continue;
+      rangs[r].push([g, d]); Object.assign(p, { rangFinal: r, ancre: a, x });
+      if (poser(i + 1)) return true;
+      rangs[r].pop();
     }
-    if (!p.rangFinal) Object.assign(p, { rangFinal: p.rang, ancre: "middle", x });
-  }
+    return false;
+  };
+  if (!poser(0)) for (const p of reperes) Object.assign(p, { rangFinal: p.rang, ancre: "middle", x: X(p.val) });
   return reperes;
 }
 

@@ -121,7 +121,7 @@ function complements(id, P) {
   const cles = { inities: "inities", autocontrole: "auto", flux: "flux", dettes: "dettes", immobilier: "immo" };
   return {
     tete: `<section class="bloc" id="dossier">
-    <h2>Dossier complémentaire (${DATE})</h2>
+    <h2>Dossier complémentaire (${d.releve || DATE})</h2>
     <ul>${S.map(([k, , , t]) => `\n      <li><a href="#${k}">${t}</a> : ${B[cles[k]]}</li>`).join("")}
     </ul>
     <p class="note">« n.d. » : donnée non publiée ou non trouvée. Elle n'entre dans aucun total.</p>

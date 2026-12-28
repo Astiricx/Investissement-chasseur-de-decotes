@@ -344,6 +344,9 @@
   const mbh = coree("mbh-michelmersh-brick");
   verifier("Michelmersh Brick : VANN −0,07 £, VANE 0,21 £, VANT 0,76 £, exclue (fonds de roulement négatif)", JSON.stringify([arrondi(mbh.v.vannParAction, 2), arrondi(mbh.v.vaneParAction, 2), arrondi(mbh.v.vantParAction, 2), mbh.v.verdict.code, mbh.v.filtres.fondsDeRoulementPositif]), JSON.stringify([-0.07, 0.21, 0.76, "exclue", false]));
   verifier("Michelmersh Brick : potentiel +21,8 % (juste au-dessus du seuil de 20 %), solvabilité 70,1 %, RAPP 1 conforme et 3 alertes, décote des stocks suggérée", JSON.stringify([arrondi(mbh.v.potentiel, 3), arrondi(mbh.v.solvabilite, 3), mbh.r.synthese.ok, mbh.r.synthese.alerte, mbh.r.ratios[2].decoteSuggeree]), JSON.stringify([0.218, 0.701, 1, 3, true]));
+  const mars = coree("6419-mars-group"), marsV = Publiees.find((x) => x.id === "6419-mars-group").fiches.vann;
+  verifier("Mars Group : VANN 2 270 ¥, VANE 3 562 ¥, VANT 4 885 ¥, achat à 2 494 ¥ au plus, attendre", JSON.stringify([...["vannParAction", "vaneParAction", "vantParAction", "prixMaxNetEstate"].map((k) => arrondi(mars.v[k], 0)), mars.v.verdict.code]), JSON.stringify([2270, 3562, 4885, 2494, "attendre"]));
+  verifier("Mars Group : bilan équilibré, actif courant 47 883,3 M¥, RAPP 3 conformes et 1 alerte", JSON.stringify([arrondi(marsV.capitauxPropres + marsV.dettesTotales - marsV.totalBilan, 1), arrondi(mars.v.actifCourantRetraite, 1), mars.r.synthese.ok, mars.r.synthese.alerte]), JSON.stringify([0, 47883.3, 3, 1]));
   const nhy = coree("nhy-norsk-hydro"), nhyV = Publiees.find((x) => x.id === "nhy-norsk-hydro").fiches.vann;
   verifier("Norsk Hydro : VANN −10,01 NOK, VANE 6,53 NOK, VANT 49,11 NOK, cours 36 % au-dessus de la VANT", JSON.stringify([arrondi(nhy.v.vannParAction, 2), arrondi(nhy.v.vaneParAction, 2), arrondi(nhy.v.vantParAction, 2), arrondi(66.7 / nhy.v.vantParAction - 1, 2), nhy.v.verdict.code]), JSON.stringify([-10.01, 6.53, 49.11, 0.36, "attendre"]));
   verifier("Norsk Hydro : solvabilité 60,4 %, RAPP 3 conformes et 1 à surveiller, bilan équilibré", JSON.stringify([arrondi(nhy.v.solvabilite, 3), nhy.r.synthese.ok, nhy.r.synthese.vigilance, nhyV.capitauxPropres + nhyV.minoritaires + nhyV.dettesTotales + nhyV.provisions - nhyV.totalBilan]), JSON.stringify([0.604, 3, 1, 0]));
@@ -475,6 +478,8 @@
     verifier("Dossiers : aucune valeur cassée dans les pages", fautes(({ p }) => /NaN|undefined|Infinity|\bnull\b/.test(html(p))), "");
     const dossier = (id) => pages.find((x) => x.p.id === id), dette = (id) => dossier(id).c.totalDettes;
     verifier("Dossier Michelmersh : dettes = total du bilan (39,302 M£)", arrondi(dette("mbh-michelmersh-brick"), 3), dossier("mbh-michelmersh-brick").p.fiches.vann.dettesTotales);
+    const mg = dossier("6419-mars-group");
+    verifier("Dossier Mars Group : crédit-bail (637,0 M¥), terrains des sites = terrains du groupe (10 728,5 M¥)", JSON.stringify([arrondi(mg.c.dettes[0].total, 1), arrondi(mg.d.immo.sites.lignes.reduce((t, l) => t + l[3], 0), 1)]), JSON.stringify([637, mg.d.immo.types.lignes[0][1]]));
     const nh = dossier("nhy-norsk-hydro").c;
     verifier("Dossier Norsk Hydro : actions annulées de 2023 à 2025 (90 509 140), emprunts et intérêts (43 054 MNOK)", JSON.stringify([nh.prog.reduce((t, x) => t + x.nb, 0), nh.dettes[0].total]), JSON.stringify([90509140, 43054]));
     const ri = dossier("ri-pernod-ricard");

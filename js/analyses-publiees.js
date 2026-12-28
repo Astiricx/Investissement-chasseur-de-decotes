@@ -176,7 +176,43 @@
   };
   const TSR_NO = 0.04185; // obligation d'État norvégienne à 10 ans, 8 décembre 2026 (Cbonds)
 
+  // Mars Group Holdings : exercices clos fin mars, millions de yens (dividende et cours en yens). Sources : rapports annuels
+  // 2019-2020 à 2025-2026 (EDINET). Actions : émises moins auto-détenues en fin d'exercice. Fonds propres : aucun minoritaire.
+  // Cours de fin mars : non publiés tels quels, déduits du rendement total et du PER des rapports annuels (à 5 ¥ près environ).
+  const MARS = {
+    annees: ["2018-19", "2019-20", "2020-21", "2021-22", "2022-23", "2023-24", "2024-25", "2025-26"],
+    actions: [16.700036, 16.699976, 16.699976, 16.838776, 16.419135, 17.919710, 18.442585, 18.448085],
+    ca: [24345.7, 22562.8, 14760.8, 15103.4, 20346.7, 36575.1, 42250.8, 32281.2],
+    frais: [7833.4, 7919.1, 6906.7, 6885.5, 7110.8, 8133.5, 8516.7, 8405.3],
+    cout: [11820.6, 10843.8, 6723.5, 6639.2, 9109.1, 16747.3, 21402.5, 15080.8],
+    stocks: [3461.9, 3209.8, 2782.1, 2810.9, 5604.1, 11608.3, 8919.4, 7013.8],
+    fondsPropres: [51204.9, 51439.8, 52297.0, 54242.0, 56307.4, 71254.0, 78230.3, 85733.3],
+    dividendes: [80, 80, 70, 70, 70, 150, 195, 150],
+    cours: [2195, 1713, 1652, 1698, 3043, 3253, 3152, 3002],
+  };
+  const TSR_JP_DEC28 = 0.02717; // obligation d'État japonaise à 10 ans, 28 décembre 2026 (Kabutan)
+
   const PUBLIEES = Object.freeze([
+    {
+      id: "6419-mars-group", societe: "Mars Group Holdings", code: "6419", place: "Tokyo", devise: "JPY", date: "2026-12-28",
+      page: "analyses/6419-mars-group.html",
+      resume: "Attendre : cours de 3 380 ¥ à 95 % de la VANE (achat à 2 494 ¥ au plus). Mais aucun emprunt bancaire, trésorerie et titres proches de la capitalisation, et VANT de 4 885 ¥ (+45 %). RAPP : 3 conformes, 1 alerte.",
+      fiches: {
+        // Bilan consolidé au 30 septembre 2026 (rapport semestriel du 13/11/2026), millions de yens. Trésorerie : 35 383,2 +
+        // titres à court terme 352,0. Créances : clients 3 582,2 + crédit-bail 207,2 − dépréciation 0,2. Actions : 22 720 000
+        // émises moins 5 458 749 auto-détenues. Immeubles : bâtiments au coût d'origine (15 841,8 au 31/03/2026, dernier
+        // détail publié) + terrains (12 048,3 au 30/09/2026). Titres à long terme (23 741,3) non comptés dans la VANN.
+        // Impôts différés : passif net (3 128), compris dans les dettes ; aucun actif. Provisions comprises dans les dettes.
+        vann: {
+          nom: "Mars Group Holdings (6419.T)", devise: "JPY", cours: 3380, nbActions: 17.261251, chiffreAffaires: 32281.2,
+          tresorerie: 35735.1, creances: 3789.3, stocks: 5896.4, autresActifsCourants: 2462.5,
+          immeublesPrixAchat: 27890.1, incorporels: 530.9, goodwill: 0, impotsDifferesActifs: 0,
+          totalBilan: 93563.8, capitauxPropres: 84859.9, minoritaires: 0, provisions: 0, dettesTotales: 8703.9,
+          decoteStocks: 0, decoteCreances: 0,
+        },
+        rapp: ficheRapp("Mars Group Holdings (6419.T)", "JPY", TSR_JP_DEC28, MARS),
+      },
+    },
     {
       id: "nhy-norsk-hydro", societe: "Norsk Hydro", code: "NHY", place: "Oslo Børs", devise: "NOK", date: "2026-12-27",
       page: "analyses/nhy-norsk-hydro.html",
