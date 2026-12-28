@@ -469,4 +469,79 @@ module.exports = {
       lien("https://live.euronext.com/fr/products/equities/company-news/2026-12-16-pernod-ricard-resultat-loption-pour-paiement-du-solde-du", "Euronext : résultat du dividende en actions (16/12/2026)"),
     ],
   },
+  "nhy-norsk-hydro": {
+    unite: "MNOK", dec: 0, monnaie: "NOK", decCours: 2,
+    bref: {
+      inities: "quatre petits achats d'administrateurs en trois ans, dont un à 66,66 NOK en novembre 2026.",
+      auto: "0,6 % du capital. 90,5 millions d'actions annulées de 2023 à 2025, puis plus aucun rachat.",
+      flux: "positive dix années sur dix, mais très variable selon le prix de l'aluminium.",
+      dettes: "35 MdNOK d'emprunts pour 19,5 de trésorerie. 9,7 MdNOK étaient à payer en 2026.",
+      immo: "41,6 MdNOK de terrains et bâtiments, amortis de moitié. <strong>Les barrages, comptés à leur coût, valent peut-être bien plus.</strong>",
+    },
+    inities: {
+      intro: "Achats en Bourse déclarés à la Bourse d'Oslo, d'après les communiqués que nous avons retrouvés.",
+      achats: [
+        { date: "30/05/2024", qui: "Espen Gundersen, administrateur", nb: 6800, cours: 69.34 },
+        { date: "23/07/2024", qui: "Rune Bjerke, administrateur", nb: 6200, cours: 61.42 },
+        { date: "25/03/2025", qui: "Jane Toogood, administratrice (4,95 £ par action)", nb: 1000, cours: null },
+        { date: "04/11/2026", qui: "Espen Gundersen, administrateur", nb: 5000, cours: 66.66 },
+      ],
+      detentions: { colonnes: ["Fin 2025", "22 avril 2026"], lignes: [["Eivind Kallevik, directeur général", 111605, 116933], ["John Thuestad, bauxite et alumine", 107455, 112109], ["Anne-Lene Midseim, juridique", 58899, 61407], ["Paul Warton, profilés", 53038, 57903], ["Trond Olaf Christophersen, finances", 23659, 26851]] },
+      notes: [
+        "La hausse des détentions de la direction vient des plans d'actions : titres attribués à 87,36 NOK en avril 2026, à conserver trois ans, et achats de salariés avec 50 % de rabais. Ce ne sont pas des achats volontaires en Bourse.",
+        "Lecture : le signal est faible. Les montants sont petits, et nous n'avons trouvé aucun achat en Bourse du directeur général ou du directeur financier, malgré la forte baisse du cours depuis juin 2026.",
+        "Principal actionnaire : l'État norvégien, avec 34,3 % du capital. Le fonds public Folketrygdfondet détient aussi 7,2 % (fin 2025).",
+      ],
+    },
+    auto: {
+      emises: 1978489136, detenues: 11489136, date: "30 septembre 2026",
+      programmes: [
+        { periode: "2022-2023 (montant estimé)", nb: 27789655, montant: 1891 },
+        { periode: "2023-2024", nb: 32192623, montant: 2001 },
+        { periode: "2024-2025", nb: 30526862, montant: 2005 },
+      ],
+      notes: [
+        "Auto-détention déduite du nombre d'actions en circulation, que la société publie arrondi au million (1 967). Fin 2025, le chiffre exact était de 13 210 806.",
+        "<strong>Toutes les actions rachetées dans ces programmes ont été annulées :</strong> 90 509 140 au total, soit 4,4 % du capital de 2022. Un tiers environ vient de l'État, qui se fait racheter des titres en proportion pour garder la même part.",
+        "Montant 2022-2023 : seule la part de l'État est connue (648 MNOK). Le total est estimé en appliquant le même prix par action à l'ensemble.",
+        "Aucun nouveau programme lancé en 2025 ni trouvé en 2026. Les titres restants servent aux plans d'actions des salariés.",
+      ],
+    },
+    flux: {
+      fin: "décembre", annees: [[2016, 10018, 6913], [2017, 14347, 7296], [2018, 7025, 7219], [2019, 12550, 8726], [2020, 12170, 5527], [2021, 10680, 6020], [2022, 29393, 9604], [2023, 22220, 13638], [2024, 15356, 13555], [2025, 23311, 11582]],
+      notes: [
+        "<strong>Une activité cyclique :</strong> 2018 est l'année la plus faible, avec l'arrêt partiel de la raffinerie d'alumine Alunorte au Brésil. 2022 est la plus forte, avec la flambée de l'aluminium et de l'électricité.",
+        "<strong>Neuf premiers mois de 2026 :</strong> 10 143 MNOK, contre 15 318 un an plus tôt, alors que le bénéfice a augmenté de moitié. La hausse du prix du métal a immobilisé de l'argent dans les stocks et les créances.",
+        "Éléments exceptionnels : la société ne publie pas de flux d'exploitation corrigé. En 2025, elle a passé 1 795 MNOK de charges de fermeture et de réorganisation (cinq usines de profilés en Europe), en grande partie encore à payer.",
+        EXCLU + " Exemple : la vente de l'activité de laminage en 2021. Pour 2020 à 2023, les chiffres portent sur les activités poursuivies.",
+      ],
+    },
+    dettes: {
+      date: "31 décembre 2025", colonnes: ["2026", "2027", "2028", "2029", "2030", "Après"], dec: 0,
+      lignes: [["Emprunts et loyers, intérêts compris", [9712, 6348, 6581, 4740, 2506, 13167]], ["Provisions et autres obligations", [4982, 1153, 468, 432, 308, 3590]]],
+      notes: [
+        "Dernier échéancier complet publié. Depuis, sur neuf mois, la société a remboursé 8 580 MNOK et emprunté 6 439. Au 30 septembre 2026, il reste 35 127 MNOK d'emprunts et de loyers au bilan, dont 5 461 à moins d'un an.",
+        "<strong>Dette nette : 15 363 MNOK</strong> au 30 septembre 2026, et 21 883 selon la définition élargie de la société (retraites et remise en état des sites). Elle vise environ 25 000 en moyenne sur un cycle.",
+        "<strong>Engagements d'achat : 386 MdNOK</strong> fin 2025 (alumine, aluminium, électricité), dont 50 pour 2026. Ils ne sont pas au bilan. Ce sont surtout des contrats liés aux prix du marché, mais ceux d'électricité (129 MdNOK) engagent la société sur de longues années.",
+        "Filet de sécurité : deux lignes de crédit non utilisées fin 2025, de 1,6 Md$ (novembre 2030) et 0,8 Md$ (novembre 2027). Pas de clause de ratio sur les emprunts de la maison mère. Notes : BBB chez Standard & Poor's et Baa2 chez Moody's (fin 2025).",
+      ],
+    },
+    immo: {
+      intro: "La société publie ses biens par nature, pas site par site : nous n'avons trouvé ni prix ni date d'achat pour chaque usine.",
+      types: { titre: "Par nature, au 31 décembre 2025", cout: "Prix d'acquisition", dec: 0, lignes: [["Terrains et bâtiments", 41575, 20730, 20845], ["Installations et machines", 114897, 69908, 44989], ["Constructions en cours", 12552, 254, 12298]] },
+      libre: { titre: "Les principaux sites", colonnes: ["Capacité ou nombre"], lignes: [["Centrales hydroélectriques exploitées en Norvège", "42"], ["Production propre d'électricité, année normale", "9,4 TWh"], ["Usines d'aluminium détenues à 100 % (Norvège)", "5"], ["Usines d'aluminium en participation", "5"], ["Raffinerie d'alumine Alunorte, Brésil (62 %)", "6,3 Mt par an"], ["Sites de profilés, dans 20 pays", "69"]] },
+      notes: [
+        "Ces montants comprennent les biens loués (3 485 MNOK nets, dont 896 de terrains et bâtiments).",
+        "<strong>Une valeur peut-être cachée :</strong> toute la branche énergie n'emploie que 9,5 MdNOK de capitaux au bilan. Or des barrages anciens, largement amortis, peuvent valoir bien plus que leur coût. Nous n'avons pas trouvé d'évaluation indépendante : ce point n'est donc pas chiffré.",
+        "<strong>Limite importante :</strong> environ un tiers de cette électricité (3 TWh) vient de concessions qui doivent revenir gratuitement à l'État norvégien, pour la plupart vers 2050.",
+        "Construction en cours : centrale de pompage d'Illvatn (2,5 MdNOK). Sites à dépolluer : 4 290 MNOK provisionnés fin 2025, surtout au Brésil, en Allemagne et en Norvège.",
+      ],
+    },
+    sources: [
+      lien("https://www.hydro.com/globalassets/06-investors/reports-and-presentations/annual-report/ar-2025/integrated-annual-report-2025.pdf", "Rapport annuel 2025 : immobilisations (p. 157), capital (p. 184), échéances (p. 188), actionnaires (p. 64)"),
+      lien("https://www.hydro.com/en/global/investors/reports-and-presentations/annual-reports/", "Rapports annuels 2017 à 2024 : flux, rachats et annulations"),
+      lien("https://www.hydro.com/en/global/media/news/2024/mandatory-notification-of-trade-by-primary-insider/", "Achats déclarés : mai 2024") + ", " + lien("https://www.hydro.com/en/global/media/news/2024/mandatory-notification-of-trade-by-primary-insider2/", "juillet 2024") + ", " + lien("https://www.hydro.com/en/global/media/news/2025/mandatory-notification-of-trade-by-primary-insider/", "mars 2025") + " et " + lien("https://www.globenewswire.com/news-release/2026/11/04/3395141/0/en/norsk-hydro-mandatory-notification-of-trade-by-primary-insider.html", "novembre 2026"),
+      lien("https://www.globenewswire.com/news-release/2026/04/22/3279336/0/en/Repeat-Norsk-Hydro-Primary-insiders-purchase-shares-under-Long-Term-Incentive-program-and-shares-to-employees.html", "Plans d'actions des dirigeants (22/04/2026)"),
+    ],
+  },
 };

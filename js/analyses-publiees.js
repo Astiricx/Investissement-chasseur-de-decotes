@@ -159,7 +159,44 @@
   };
   const TSR_FR = 0.0469; // OAT française à 10 ans, 24 décembre 2026 (Investing.com)
 
+  // Norsk Hydro : exercices clos fin décembre, millions de couronnes norvégiennes (dividende et cours en couronnes).
+  // Sources : rapports annuels 2018 à 2025. Le compte de résultat est présenté par nature : coût = matières premières et
+  // énergie ; frais = personnel et autres charges. 2020 et 2021 : activités poursuivies (laminage vendu en 2021).
+  // Actions : moyenne en circulation publiée. Fonds propres : part du groupe. Dividende : proposé au titre de l'exercice.
+  const HYDRO = {
+    annees: ["2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"],
+    actions: [2045.796971, 2047.057976, 2048.766546, 2050.818686, 2050.779399, 2029.080722, 1997.800202, 1970.106821],
+    ca: [159377, 149766, 114291, 149654, 207929, 193619, 203636, 207971],
+    frais: [42500, 43549, 34466, 38201, 44655, 51318, 52658, 54288],
+    cout: [102523, 97474, 68953, 88843, 129373, 123538, 129349, 133116],
+    stocks: [26483, 20816, 19492, 21791, 30035, 25449, 28187, 27798],
+    fondsPropres: [85820, 79932, 74279, 84064, 102455, 100579, 101461, 99843],
+    dividendes: [1.25, 1.25, 1.25, 6.85, 5.65, 2.50, 2.25, 3.00],
+    cours: [39.21, 32.64, 39.86, 69.52, 73.32, 68.40, 62.54, 78.20],
+  };
+  const TSR_NO = 0.04185; // obligation d'État norvégienne à 10 ans, 8 décembre 2026 (Cbonds)
+
   const PUBLIEES = Object.freeze([
+    {
+      id: "nhy-norsk-hydro", societe: "Norsk Hydro", code: "NHY", place: "Oslo Børs", devise: "NOK", date: "2026-12-27",
+      page: "analyses/nhy-norsk-hydro.html",
+      resume: "Hors méthode : VANN négative (−10 NOK), cours de 66,70 NOK à 10 fois la VANE et 36 % au-dessus de la VANT (49 NOK). Pour un détenteur, la règle de vente est déclenchée. RAPP : 3 conformes, 1 à surveiller.",
+      fiches: {
+        // Bilan consolidé au 30 septembre 2026 (rapport du 23/10/2026, non audité), millions de couronnes. Trésorerie :
+        // 15 406 + placements à court terme 4 134. Actions : 1 967 millions en circulation (chiffre publié, arrondi au million).
+        // Immeubles : coût brut des terrains et bâtiments fin 2025 (41 575) moins les biens loués (896, valeur nette).
+        // Incorporels : écarts d'acquisition compris (3 826 fin 2025). Impôts différés actifs : fin 2025 (2 985), non détaillés
+        // au troisième trimestre. Provisions à long terme (5 056) et retraites (8 471) ; dettes = passif 94 262 moins ces postes.
+        vann: {
+          nom: "Norsk Hydro (NHY)", devise: "NOK", cours: 66.70, nbActions: 1967, chiffreAffaires: 207971,
+          tresorerie: 19540, creances: 29545, stocks: 31109, autresActifsCourants: 1884,
+          immeublesPrixAchat: 40679, incorporels: 6794, goodwill: 0, impotsDifferesActifs: 2985,
+          totalBilan: 208155, capitauxPropres: 106386, minoritaires: 7507, provisions: 13527, dettesTotales: 80735,
+          decoteStocks: 0, decoteCreances: 0,
+        },
+        rapp: ficheRapp("Norsk Hydro (NHY)", "NOK", TSR_NO, HYDRO),
+      },
+    },
     {
       id: "ri-pernod-ricard", societe: "Pernod Ricard", code: "RI", place: "Euronext Paris", devise: "EUR", date: "2026-12-27",
       page: "analyses/ri-pernod-ricard.html",

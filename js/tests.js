@@ -344,6 +344,9 @@
   const mbh = coree("mbh-michelmersh-brick");
   verifier("Michelmersh Brick : VANN −0,07 £, VANE 0,21 £, VANT 0,76 £, exclue (fonds de roulement négatif)", JSON.stringify([arrondi(mbh.v.vannParAction, 2), arrondi(mbh.v.vaneParAction, 2), arrondi(mbh.v.vantParAction, 2), mbh.v.verdict.code, mbh.v.filtres.fondsDeRoulementPositif]), JSON.stringify([-0.07, 0.21, 0.76, "exclue", false]));
   verifier("Michelmersh Brick : potentiel +21,8 % (juste au-dessus du seuil de 20 %), solvabilité 70,1 %, RAPP 1 conforme et 3 alertes, décote des stocks suggérée", JSON.stringify([arrondi(mbh.v.potentiel, 3), arrondi(mbh.v.solvabilite, 3), mbh.r.synthese.ok, mbh.r.synthese.alerte, mbh.r.ratios[2].decoteSuggeree]), JSON.stringify([0.218, 0.701, 1, 3, true]));
+  const nhy = coree("nhy-norsk-hydro"), nhyV = Publiees.find((x) => x.id === "nhy-norsk-hydro").fiches.vann;
+  verifier("Norsk Hydro : VANN −10,01 NOK, VANE 6,53 NOK, VANT 49,11 NOK, cours 36 % au-dessus de la VANT", JSON.stringify([arrondi(nhy.v.vannParAction, 2), arrondi(nhy.v.vaneParAction, 2), arrondi(nhy.v.vantParAction, 2), arrondi(66.7 / nhy.v.vantParAction - 1, 2), nhy.v.verdict.code]), JSON.stringify([-10.01, 6.53, 49.11, 0.36, "attendre"]));
+  verifier("Norsk Hydro : solvabilité 60,4 %, RAPP 3 conformes et 1 à surveiller, bilan équilibré", JSON.stringify([arrondi(nhy.v.solvabilite, 3), nhy.r.synthese.ok, nhy.r.synthese.vigilance, nhyV.capitauxPropres + nhyV.minoritaires + nhyV.dettesTotales + nhyV.provisions - nhyV.totalBilan]), JSON.stringify([0.604, 3, 1, 0]));
   const rip = coree("ri-pernod-ricard"), ripF = Publiees.find((x) => x.id === "ri-pernod-ricard").fiches;
   verifier("Pernod Ricard : VANN −43,01 €, VANE −35,78 €, VANT −15,60 €, exclue (fonds de roulement négatif)", JSON.stringify([arrondi(rip.v.vannParAction, 2), arrondi(rip.v.vaneParAction, 2), arrondi(rip.v.vantParAction, 2), rip.v.verdict.code, rip.v.filtres.fondsDeRoulementPositif]), JSON.stringify([-43.01, -35.78, -15.6, "exclue", false]));
   verifier("Pernod Ricard : solvabilité 46,9 %, RAPP 1 conforme, 2 à surveiller, 1 alerte, décote des stocks suggérée", JSON.stringify([arrondi(rip.v.solvabilite, 3), rip.r.synthese.ok, rip.r.synthese.vigilance, rip.r.synthese.alerte, rip.r.ratios[2].decoteSuggeree]), JSON.stringify([0.469, 1, 2, 1, true]));
@@ -472,6 +475,8 @@
     verifier("Dossiers : aucune valeur cassée dans les pages", fautes(({ p }) => /NaN|undefined|Infinity|\bnull\b/.test(html(p))), "");
     const dossier = (id) => pages.find((x) => x.p.id === id), dette = (id) => dossier(id).c.totalDettes;
     verifier("Dossier Michelmersh : dettes = total du bilan (39,302 M£)", arrondi(dette("mbh-michelmersh-brick"), 3), dossier("mbh-michelmersh-brick").p.fiches.vann.dettesTotales);
+    const nh = dossier("nhy-norsk-hydro").c;
+    verifier("Dossier Norsk Hydro : actions annulées de 2023 à 2025 (90 509 140), emprunts et intérêts (43 054 MNOK)", JSON.stringify([nh.prog.reduce((t, x) => t + x.nb, 0), nh.dettes[0].total]), JSON.stringify([90509140, 43054]));
     const ri = dossier("ri-pernod-ricard");
     verifier("Dossier Pernod Ricard : emprunts (nominal 12 064 M€), achats d'initiés (2 691 548 titres à 66,64 €)", JSON.stringify([ri.c.dettes[0].total, ri.c.titresAchetes, arrondi(ri.c.coursMoyen, 2)]), JSON.stringify([12064, 2691548, 66.64]));
     verifier("Dossiers SYTS (fin 2025) et Dongil : dettes = total du bilan (Md₩)", JSON.stringify([arrondi(dette("002170-syts"), 1), arrondi(dette("004890-dongil-industries"), 1)]), JSON.stringify([20.8, 57.8]));
